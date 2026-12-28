@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>办事预约 · 青屿市民服务中心（离线演示）</title>
+<script type="application/json" id="fixture">
+{
+ "services":[
+  {"name":"市民卡申领","zone":"一层 A01 窗口","tasks":["准备模拟身份凭证","备好模拟证件照","领取申领表"],"quota":[2,0,3,1]},
+  {"name":"公交卡补办","zone":"一层 B03 窗口","tasks":["备好模拟卡号凭条","完成模拟挂失","领取补办申请表"],"quota":[1,2,2,1]},
+  {"name":"图书证办理","zone":"二层 C02 窗口","tasks":["领取读者登记表","阅读借阅须知","备好模拟身份凭证"],"quota":[3,1,1,2]}
+ ],
+ "dates":[
+  {"date":"2027-03-01","week":"周一","closed":""},
+  {"date":"2027-03-02","week":"周二","closed":""},
+  {"date":"2027-03-03","week":"周三","closed":"维护停办"},
+  {"date":"2027-03-04","week":"周四","closed":""},
+  {"date":"2027-03-05","week":"周五","closed":""},
+  {"date":"2027-03-06","week":"周六","closed":""},
+  {"date":"2027-03-07","week":"周日","closed":"周日休息"}
+ ],
+ "times":["09:00","10:00","14:00","15:00"],
+ "initial":{"next":2,"bookings":[{"id":"QY-001","s":1,"d":0,"t":0,"tasks":[false,false,false]}]}
+}
+</script>
+<style>
+:root{--pine:#006952;--ink:#163a35;--muted:#58716c;--line:#d8e3de;--mint:#e9f6ef;--rust:#a64b23;--ivory:#f7f7f1}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",Arial,sans-serif}
+button,input,a{font:inherit;accent-color:var(--pine)}button,a{cursor:pointer;color:inherit}button{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:10px;font-weight:600;min-height:40px;line-height:1.35}
+button:hover:not(:disabled){background:#edf7f2;border-color:#5f9484}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){border-color:var(--pine);background:var(--mint);color:#005b48;box-shadow:inset 0 0 0 .7px var(--pine)}
+button:disabled{cursor:not-allowed;color:#7b8985;background:#f3f5f3;border-color:#e6ebe8}
+:focus-visible{outline:3px solid #d57c28;outline-offset:3px}
+p,h1,h2,h3,h4{margin:0}h1{font:700 clamp(31px,3.2vw,42px)/1.3 "Songti SC",SimSun,serif;letter-spacing:.06em}h2{font-size:19px}h3{font-size:17px}small,.sm{font-size:13px;color:var(--muted);font-weight:400}
+header{background:#fff;border-bottom:1px solid #e6ebe4}
+.wrap{width:min(1170px,94%);margin:auto}
+.flex,.line,.brand,.actions,.head{display:flex;align-items:center;gap:12px}
+.line,.head{justify-content:space-between}
+.head{min-height:74px}.brand{font-size:20px;font-weight:700;letter-spacing:.02em}.brand svg{width:43px;height:43px}
+.demo{font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;background:#fff0d5;color:#8b4c10;letter-spacing:.04em;white-space:nowrap}
+a{color:var(--pine);font-weight:600;text-underline-offset:5px;text-decoration:none}a:hover{text-decoration:underline}
+.text{background:transparent;border:0;color:var(--muted);padding:4px 7px;font-weight:500;min-height:36px}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 18px;background:#deeee7;padding:24px 30px 26px;border-radius:19px}
+.hero svg{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:auto}
+.hero p{margin-top:7px;color:#35655b}.hero p i{font-style:normal}
+.cols{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:20px;align-items:start}
+.panel{border:1px solid #e0e7df;border-radius:17px;background:white;box-shadow:0 3px 10px #29473b04;padding:23px 25px;min-width:0}
+.group+.group{margin-top:23px}.group>.line{margin-bottom:11px}.group h2{display:flex;align-items:center;gap:9px;font-size:17px}
+.num{display:inline-grid;place-items:center;font:600 13px/1 Arial,sans-serif;width:24px;height:24px;background:#dcefe7;border-radius:50%;color:var(--pine)}
+.grid{display:grid;gap:9px}.services{grid-template-columns:repeat(3,minmax(0,1fr))}
+.services button{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 11px}
+.services svg{width:30px;flex:none;stroke:var(--pine);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.services small{display:block;font-size:12px;margin-top:4px}
+.dates{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.dates button{padding:9px 0;font-weight:500;font-size:13px}
+.dates b{display:block;font:600 22px Arial,sans-serif;margin:4px 0}
+.dates span{font-size:12px;display:block}
+.dates [aria-pressed=true],.dates [aria-pressed=true]:hover:not(:disabled){background:var(--pine);color:#fff}
+.times{grid-template-columns:repeat(4,minmax(0,1fr))}
+.times button{padding:11px 3px;font:600 15px/1.3 Arial,sans-serif}
+.times span{display:block;font:500 12px/1.5 "Microsoft YaHei UI",sans-serif;color:var(--pine);margin-top:5px}
+.times :disabled span{color:#717e78}
+.primary,.primary:hover:not(:disabled){background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover:not(:disabled){background:#005644}.primary:disabled{background:#d8e6df;border-color:#d8e6df;color:#517366}
+.checkout{border-top:1px solid #e4ebe6;padding-top:16px;margin-top:21px;flex-wrap:wrap}
+#submit{min-width:126px;min-height:46px;font-size:15px}
+#message{color:var(--muted);flex:1;min-width:150px;font-size:13px}
+#message[data-kind=error]{color:var(--rust);font-weight:600}
+#message[data-kind=ok]{color:var(--pine);font-weight:600}
+#editing{background:#fff4df;color:#75410e;border-radius:10px;margin-bottom:16px;padding:6px 11px;font-size:13px}#editing button{color:#75410e;text-decoration:underline}
+[hidden]{display:none!important}
+#mine{padding:21px 21px 19px}
+.badge{font-size:13px;color:var(--pine);background:#e5f5ec;padding:3px 10px;border-radius:24px}
+.ticket{padding-top:18px;margin-top:17px;border-top:1px dashed #cbdad2}
+.ticket code{font:600 13px/1.5 Consolas,monospace;letter-spacing:.03em;color:#4c6e65}
+.when{margin:10px 0 4px;font-size:16px;font-weight:600;color:var(--pine)}
+.prep{background:#f5f8f5;border-radius:12px;padding:13px 15px;margin:16px 0 12px}
+.prep .line{margin-bottom:5px}.prep small{color:var(--pine);font-size:12px}
+label{display:flex;cursor:pointer;min-height:32px;align-items:center;gap:9px;font-size:14px;color:#36564f}
+input{width:17px;height:17px;margin:0;cursor:pointer}input:checked+span{text-decoration:line-through;color:#677e78}
+.ticket .actions{gap:8px}.ticket button{flex:1;font-size:13px;min-height:38px}
+.edit{color:var(--pine)}.cancel{color:#75524b}.cancel:hover:not(:disabled){background:#fdf5f1;border-color:#d9a89d}
+.note{font-size:13px;color:#576e66;margin:16px 3px;line-height:1.8}.note b{color:#2d5045}
+.empty{padding:26px 0 15px;color:var(--muted)}footer{padding:17px 0 24px;font-size:12px;color:#60776f;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+dialog{color:var(--ink);width:min(410px,92vw);border:0;border-radius:18px;padding:26px;box-shadow:0 12px 64px #182f2f33}
+dialog::backdrop{background:#0b292978;backdrop-filter:blur(3px)}
+dialog p{white-space:pre-line;line-height:1.9;color:var(--muted);margin:14px 0 20px;overflow-wrap:anywhere}
+dialog .actions{justify-content:flex-end}dialog button{min-width:90px}
+#confirm.danger{background:#984325;border-color:#984325}
+@media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr) 305px;gap:14px}.panel,#mine{padding:17px}.wrap{width:96%}.services button{gap:6px;padding:11px 7px}.services svg{width:24px}.times button{font-size:14px}.times{gap:6px}.hero svg{right:-45px}.dates{gap:5px}}
+@media(max-width:890px){.cols{grid-template-columns:1fr}.wrap{width:min(94%,730px)}.hero{padding:21px 20px}.hero svg{right:-115px}.hero p{max-width:53%}.head{flex-wrap:wrap;padding:10px 0}.brand{font-size:18px;gap:8px}.brand svg{width:36px;height:36px}.actions{gap:8px}}
+@media(max-width:620px){.head{gap:6px}.brand{font-size:16px}.head .actions{width:100%;justify-content:space-between;font-size:13px;min-height:32px}.head .text{padding:0 3px;min-height:32px}.hero{margin:12px 0;padding:17px 15px}.hero svg{right:-36px;height:82%}.hero p{font-size:12px;max-width:54%}.hero p span{display:block}.hero p i{display:none}.hero h1{font-size:28px}.panel,#mine{padding:16px}.services{gap:6px}.services button{text-align:center;display:grid;justify-items:center;gap:5px;padding:11px 1px;font-size:13px}.services small{font-size:11px}.group+.group{margin-top:18px}.dates{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dates button{padding:7px 1px}.dates b{font-size:19px;margin:2px 0}.times{grid-template-columns:repeat(2,minmax(0,1fr))}.group>.line{gap:5px}.group h2{font-size:16px;gap:7px}.group small{font-size:12px}.group .services small{font-size:11px}.checkout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#submit{width:100%}.demo{font-size:11px;padding:3px 6px}.note{margin-bottom:0}}
+@media(max-width:375px){.panel,#mine{padding:12px}.group .services small{font-size:10px}.services button{font-size:12px}.brand{font-size:15px}.brand svg{width:32px}.hero svg{right:-33px;height:64%}.hero p{max-width:50%}.group>.line{flex-wrap:wrap}.group h2{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#006952"/><circle cx="32" cy="14" r="5" fill="#ffce77"/><path d="M6 29Q13 28 19 13Q22 9 24 15L30 27L38 25Q42 26 42 29C26 36 16 23 6 32ZM7 35Q15 31 24 35Q35 39 41 33L41 36Q33 42 23 38Q15 35 8 38Z" fill="#faf6df"/></svg>青屿市民服务中心 <span class="demo">离线演示</span></div>
+<div class="actions"><a href="#mine">我的预约 <span id="count"></span></a><button class="text" id="restore">恢复演示</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><h1>办事预约</h1><p>虚构城市体验站<i> · </i><span>仅使用模拟编号，不办理真实业务。</span></p>
+<svg viewBox="0 0 560 144" aria-hidden="true">
+<defs><linearGradient id="fog"><stop stop-color="#deeee7"/><stop offset="1" stop-color="#deeee7" stop-opacity="0"/></linearGradient></defs>
+<circle cx="421" cy="69" r="46" fill="#ffc875"/>
+<path d="M123 105L199 77Q216 69 229 75L276 91L322 66Q345 56 366 68L446 96L501 68L560 50V144H0Z" fill="#aed3c6"/>
+<path d="M0 116Q245 92 560 101V144H0Z" fill="#8dc7ba"/>
+<path d="M189 114H334M143 130H283M310 107H418M451 136H560M415 114H535" stroke="#e1f1dc" stroke-width="2" stroke-linecap="round"/>
+<path d="M248 131Q279 120 317 117L360 88L383 90L410 77L446 82L472 88L505 79L560 69V144H186Z" fill="#398a75"/>
+<path d="M335 144Q374 121 404 116Q448 112 481 93L560 85V144Z" fill="#196951"/>
+<g transform="translate(370 5)"><path d="M-19 93L-11 31H11L18 93" fill="#fff7d8"/><path d="M-14 51H13L15 66H-16Z" fill="#ca633d"/><path d="M-13 32V17H13V32ZM-20 17L0 3L20 17ZM-18 32H18V37H-18Z" fill="#175951"/><path d="M-8 20H-2V29H-8ZM2 20H8V29H2Z" fill="#ffe595"/><path d="M-4 93V79Q0 72 4 79V93Z" fill="#18594f"/><path d="M9 37L15 94H20L12 37Z" fill="#c4b88d" opacity=".5"/></g>
+<path d="M286 48q7-4 13 3q4-8 13-7M238 63q5-3 9 1q4-6 10-4M482 33q7-5 14 2q5-8 13-6" fill="none" stroke="#296353" stroke-width="2" stroke-linecap="round"/>
+<path d="M0 0H200V144H0Z" fill="url(#fog)"/>
+</svg></section>
+<div class="cols">
+<section class="panel" aria-label="办事预约" id="form">
+<div class="line" id="editing" hidden><b id="editName"></b><button class="text" id="abort">退出改期</button></div>
+<div class="group"><div class="line"><h2 id="h1"><span class="num">1</span>选择事项</h2><small>每次预约一项</small></div><div class="grid services" role="group" aria-labelledby="h1" id="services"></div></div>
+<div class="group"><div class="line"><h2 id="h2"><span class="num">2</span>选择日期</h2><small>2027 年 3 月 · 演示周</small></div><div class="grid dates" id="dates" role="group" aria-labelledby="h2"></div></div>
+<div class="group"><div class="line"><h2 id="h3"><span class="num">3</span>选择时段</h2><small>每档 60 分钟</small></div><div class="grid times" role="group" aria-labelledby="h3" id="times"></div></div>
+<div class="line checkout"><p id="message" role="status" aria-live="polite"></p><button id="submit" class="primary" disabled>预约办理</button></div>
+</section>
+<div>
+<section class="panel" id="mine" tabindex="-1"><div class="line"><h2>我的预约</h2><span class="badge" id="total"></span></div><div id="list"></div></section>
+<div class="note"><b>预约须知</b><p>同一时段只能办理一项业务，同一事项每天限约一次。改期成功或取消后，原时段自动释放。</p></div>
+</div>
+</div>
+<footer><span>青屿市 · 模拟服务大厅　不连接政务平台</span><span id="storage"></span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogInfo"><h2 id="dialogTitle"></h2><p id="dialogInfo"></p><div class="actions"><button id="dismiss" autofocus>返回</button><button class="primary" id="confirm">确认</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),copy=value=>JSON.parse(JSON.stringify(value));
+const {services,dates,times,initial}=JSON.parse($('fixture').textContent);
+const key='qy.civic.v1';
+const base=(s,d,t)=>dates[d].closed?0:services[s].quota[(t+d)%4];
+function available(records,s,d,t){return base(s,d,t)-records.filter(b=>b.s===s&&b.d===d&&b.t===t).length}
+function collision(records,s,d,t){
+ if(records.some(b=>b.d===d&&b.t===t))return '时段冲突，请避开已有预约。';
+ if(records.some(b=>b.s===s&&b.d===d))return '同一事项同日只能预约一次，请选择其他日期。';
+ if(!available(records,s,d,t))return '该时段已满或停办，请重新选择。';
+ return ''
+}
+function validate(obj){
+ if(!obj||!Number.isSafeInteger(obj.next)||obj.next<2||!Array.isArray(obj.bookings)||obj.bookings.length>15)return false;
+ const seen=[];
+ for(const b of obj.bookings){
+  if(!b||typeof b.id!=='string'||!/^QY-[0-9]{3,16}$/.test(b.id)||Number(b.id.slice(3))>=obj.next||seen.some(v=>v.id===b.id))return false;
+  if(![b.s,b.d,b.t].every(Number.isInteger)||!services[b.s]||!dates[b.d]||!times[b.t]||!Array.isArray(b.tasks)||b.tasks.length!==3||b.tasks.some(v=>typeof v!=='boolean'))return false;
+  if(collision(seen,b.s,b.d,b.t))return false;
+  seen.push(b);
+ }
+ return true
+}
+let persisted=true,state=copy(initial),s=0,d=0,t=-1,editing=null;
+function storageNote(){ $('storage').textContent=persisted?'演示记录仅保存在本浏览器':'本地存储不可用，刷新后将恢复初始演示'}
+function load(){
+ try{const stored=JSON.parse(localStorage.getItem(key));if(validate(stored))return stored}catch{}
+ return copy(initial)
+}
+function save(next){
+ if(persisted)try{localStorage.setItem(key,JSON.stringify(next))}catch{persisted=false}
+ state=next;storageNote()
+}
+save(load());
+const left=(s,d,t)=>available(state.bookings,s,d,t);
+window.Civic={snapshot:()=>copy(state),base,left};
+const icons=[
+ '<rect x="2" y="5" width="28" height="22" rx="4"/><circle cx="11" cy="14" r="3"/><path d="M6 22q5-7 10 0M20 13h6M20 18h5"/>',
+ '<rect x="5" y="3" width="22" height="23" rx="5"/><path d="M5 17h22M5 8h22M10 26v3M22 26v3M10 21h1M21 21h1"/>',
+ '<path d="M16 8Q11 4 3 5v20q8-1 13 3q5-4 13-3V5q-8-1-13 3v20M7 11l5 1M7 16l5 1M20 12l5-1M20 17l5-1"/>'
+];
+function range(i){return times[i]+'–'+String(parseInt(times[i],10)+1).padStart(2,'0')+':00'}
+function when(day,slot){return '3 月 '+(day+1)+' 日　'+dates[day].week+'　'+range(slot)}
+function message(msg='',kind=''){
+ $('message').textContent=msg||(t<0?'请选择可办理的时段，再确认预约。':services[s].name+' · 3 月 '+(d+1)+' 日 '+times[t]);
+ $('message').dataset.kind=kind
+}
+function sync(focus){
+ const old=state.bookings.find(v=>v.id===editing);
+ $('editing').hidden=!old;
+ $('editName').textContent=old?'正在改期 · '+old.id:'';
+ $('services').innerHTML=services.map((v,i)=>'<button id="svc'+i+'" aria-pressed="'+(s===i)+'" '+(old?'disabled':'')+'><svg viewBox="0 0 32 32" aria-hidden="true">'+icons[i]+'</svg><span>'+v.name+'<small>'+v.zone+'</small></span></button>').join('');
+ $('dates').innerHTML=dates.map((v,i)=>{
+  const sum=times.reduce((a,_,j)=>a+left(s,i,j),0);
+  const info=v.closed||(sum?'余 '+sum+' 号':'已满');
+  return '<button id="day'+i+'" aria-label="3月'+(i+1)+'日 '+v.week+' '+info+'" aria-pressed="'+(d===i)+'" '+(!sum?'disabled':'')+'>'+v.week+'<b>0'+(i+1)+'</b><span>'+info+'</span></button>'
+ }).join('');
+ $('times').innerHTML=times.map((v,i)=>{
+  const own=old&&old.d===d&&old.t===i,n=left(s,d,i);
+  return '<button id="slot'+i+'" aria-pressed="'+(t===i)+'" '+(!n||own?'disabled':'')+'>'+range(i)+'<span>'+(own?'原时段':n?'余 '+n+' 号':'已满')+'</span></button>'
+ }).join('');
+ services.forEach((v,i)=>$('svc'+i).onclick=()=>{s=i;t=-1;sync('svc'+i)});
+ dates.forEach((v,i)=>$('day'+i).onclick=()=>{d=i;t=-1;sync('day'+i)});
+ times.forEach((v,i)=>$('slot'+i).onclick=()=>{t=i;sync('slot'+i)});
+ $('submit').disabled=t<0;$('submit').textContent=old?'确认改期':'预约办理';
+ message();
+ if(focus&&$(focus))$(focus).focus({preventScroll:true})
+}
+function cards(focus){
+ const n=state.bookings.length;
+ $('count').textContent='('+n+')';$('total').textContent=n+' 项待办';
+ $('list').innerHTML=state.bookings.map(b=>{
+  const svc=services[b.s];
+  return '<article class="ticket"><div class="line"><h3>'+svc.name+'</h3><code>'+b.id+'</code></div><p class="when">'+when(b.d,b.t)+'</p><p class="sm">'+svc.zone+'</p><div class="prep"><div class="line"><b>办理清单</b><small>已准备 '+b.tasks.filter(Boolean).length+' / 3</small></div>'+
+  svc.tasks.map((task,i)=>'<label><input id="task-'+b.id+'-'+i+'" type="checkbox" '+(b.tasks[i]?'checked':'')+'><span>'+task+'</span></label>').join('')+
+  '</div><div class="actions"><button class="edit" id="edit-'+b.id+'" aria-label="改期 '+b.id+'">改期</button><button class="cancel" id="cancel-'+b.id+'" aria-label="取消预约 '+b.id+'">取消预约</button></div></article>'
+ }).join('')||'<p class="empty">暂无预约。选择事项和时段即可开始。</p>';
+ for(const b of state.bookings){
+  b.tasks.forEach((value,i)=>{
+   const id='task-'+b.id+'-'+i;
+   $(id).onchange=()=>{
+    const next=copy(state);next.bookings.find(x=>x.id===b.id).tasks[i]=$(id).checked;
+    save(next);cards(id)
+   }
+  });
+  $('edit-'+b.id).onclick=()=>{
+   editing=b.id;s=b.s;d=b.d;t=-1;sync('day'+d);
+   message('请选择新的日期或时段，确认前原预约仍有效。');$('form').scrollIntoView({block:'nearest'})
+  };
+  $('cancel-'+b.id).onclick=()=>{
+   ask('取消预约？',b.id+' · '+services[b.s].name+'\n'+when(b.d,b.t)+'\n确认后将释放 1 个名额，并删除本单清单。','确认取消',()=>{
+    const next=copy(state);next.bookings=next.bookings.filter(x=>x.id!==b.id);
+    save(next);if(editing===b.id)editing=null;t=-1;sync();cards();message('已取消 '+b.id+'，原时段已回补 1 个名额。','ok');$('mine').focus()
+   },true)
+  }
+ }
+ if(focus&&$(focus))$(focus).focus({preventScroll:true})
+}
+function ask(title,info,action,commit,danger=false){
+ const dlg=$('dialog');
+ $('dialogTitle').textContent=title;$('dialogInfo').textContent=info;$('confirm').textContent=action;
+ $('confirm').classList.toggle('danger',danger);
+ $('dismiss').onclick=()=>dlg.close();
+ $('confirm').onclick=()=>{if(!dlg.open)return;dlg.close();commit()};
+ dlg.showModal()
+}
+$('submit').onclick=()=>{
+ if(t<0)return;
+ const old=state.bookings.find(b=>b.id===editing);
+ const info=services[s].name+' · '+services[s].zone+'\n'+(old?'原预约　'+when(old.d,old.t)+'\n改至　　 ':'')+when(d,t)+'\n仅用于离线体验，不产生真实预约。';
+ ask(old?'确认改期 '+old.id+'？':'核对预约信息',info,old?'确认改期':'确认预约',()=>{
+  const next=copy(state);
+  const error=collision(next.bookings.filter(b=>b.id!==editing),s,d,t);
+  if(error){message(error+(editing?' 原预约已保留。':''),'error');return}
+  let id=editing;
+  if(old){const booking=next.bookings.find(b=>b.id===editing);booking.d=d;booking.t=t}
+  else{id='QY-'+String(next.next++).padStart(3,'0');next.bookings.unshift({id,s,d,t,tasks:[false,false,false]})}
+  save(next);editing=null;t=-1;sync();cards();
+  message((old?'改期成功':'预约成功')+' · '+id+'，请查看我的预约。','ok');
+  $('message').tabIndex=-1;$('message').focus({preventScroll:true})
+ })
+};
+$('abort').onclick=()=>{editing=null;t=-1;sync('svc'+s);message('已退出改期，原预约未改变。')};
+$('restore').onclick=()=>ask('恢复演示？','将清除本演示的操作记录，恢复初始预约 QY-001 与模拟余号。','确认恢复',()=>{
+ save(copy(initial));s=0;d=0;t=-1;editing=null;sync();cards();message('已恢复初始演示。','ok')
+},true);
+window.addEventListener('storage',e=>{
+ if(!persisted||e.key!==key)return;
+ $('dialog').close();state=load();editing=null;t=-1;sync();cards();message('其他窗口更新了演示记录，请重新选择时段。')
+});
+sync();cards();
+</script>
+</body></html>
