@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>办事预约 · 青屿市民服务中心（离线演示）</title>
+<title>办事预约 · 青屿市民服务中心（钴蓝版演示）</title>
 <script type="application/json" id="fixture">
 {
  "services":[
@@ -26,115 +26,429 @@
 }
 </script>
 <style>
-:root{--pine:#006952;--ink:#163a35;--muted:#58716c;--line:#d8e3de;--mint:#e9f6ef;--rust:#a64b23;--ivory:#f7f7f1}
-*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",Arial,sans-serif}
-button,input,a{font:inherit;accent-color:var(--pine)}button,a{cursor:pointer;color:inherit}button{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:10px;font-weight:600;min-height:40px;line-height:1.35}
-button:hover:not(:disabled){background:#edf7f2;border-color:#5f9484}
-button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){border-color:var(--pine);background:var(--mint);color:#005b48;box-shadow:inset 0 0 0 .7px var(--pine)}
-button:disabled{cursor:not-allowed;color:#7b8985;background:#f3f5f3;border-color:#e6ebe8}
-:focus-visible{outline:3px solid #d57c28;outline-offset:3px}
-p,h1,h2,h3,h4{margin:0}h1{font:700 clamp(31px,3.2vw,42px)/1.3 "Songti SC",SimSun,serif;letter-spacing:.06em}h2{font-size:19px}h3{font-size:17px}small,.sm{font-size:13px;color:var(--muted);font-weight:400}
-header{background:#fff;border-bottom:1px solid #e6ebe4}
-.wrap{width:min(1170px,94%);margin:auto}
-.flex,.line,.brand,.actions,.head{display:flex;align-items:center;gap:12px}
-.line,.head{justify-content:space-between}
-.head{min-height:74px}.brand{font-size:20px;font-weight:700;letter-spacing:.02em}.brand svg{width:43px;height:43px}
-.demo{font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;background:#fff0d5;color:#8b4c10;letter-spacing:.04em;white-space:nowrap}
-a{color:var(--pine);font-weight:600;text-underline-offset:5px;text-decoration:none}a:hover{text-decoration:underline}
-.text{background:transparent;border:0;color:var(--muted);padding:4px 7px;font-weight:500;min-height:36px}
-.hero{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 18px;background:#deeee7;padding:24px 30px 26px;border-radius:19px}
-.hero svg{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:auto}
-.hero p{margin-top:7px;color:#35655b}.hero p i{font-style:normal}
-.cols{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:20px;align-items:start}
-.panel{border:1px solid #e0e7df;border-radius:17px;background:white;box-shadow:0 3px 10px #29473b04;padding:23px 25px;min-width:0}
-.group+.group{margin-top:23px}.group>.line{margin-bottom:11px}.group h2{display:flex;align-items:center;gap:9px;font-size:17px}
-.num{display:inline-grid;place-items:center;font:600 13px/1 Arial,sans-serif;width:24px;height:24px;background:#dcefe7;border-radius:50%;color:var(--pine)}
-.grid{display:grid;gap:9px}.services{grid-template-columns:repeat(3,minmax(0,1fr))}
-.services button{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 11px}
-.services svg{width:30px;flex:none;stroke:var(--pine);fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
-.services small{display:block;font-size:12px;margin-top:4px}
-.dates{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.dates button{padding:9px 0;font-weight:500;font-size:13px}
-.dates b{display:block;font:600 22px Arial,sans-serif;margin:4px 0}
-.dates span{font-size:12px;display:block}
-.dates [aria-pressed=true],.dates [aria-pressed=true]:hover:not(:disabled){background:var(--pine);color:#fff}
+*{box-sizing:border-box}
+:root{--accent:#1d4ed8;--slate:#1e293b;--ink:#1b293f;--sub:#536077;--line:#dce1e9;--light:#f1f6ff;--warm:#92400e;--r:18px;--small:13px}
+body{margin:0;background:#faf8f5;color:var(--ink);font:15px/1.5 "Microsoft YaHei UI","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:.3px;display:flex;align-items:center;gap:10px}h3{font-size:17px}
+button,a,summary,label{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.4;color:inherit;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0;transition:background .16s,border-color .16s,box-shadow .16s}
+button:disabled{cursor:default}button:not(:disabled):hover{border-color:#85a6ee}a:hover,.link:hover:not(:disabled){color:#112e86}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px}#message:focus{outline:none}svg{flex-shrink:0}
+[hidden]{display:none!important}.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.ic{height:18px;width:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+.wrap{width:min(1200px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid #eae6e0}
+.head,nav,.line,.brand,footer,.dateLine,.checkout,.dlgBar,.mineTitle,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.head{height:72px}
+.brand{font-size:20px;color:#192b49;letter-spacing:.55px}
+.brand svg{width:40px}.demo{background:#f2f3f6;color:#596170;font-size:12px;padding:3px 8px;border-radius:6px;font-weight:600}
+nav{gap:26px;font-size:14px;font-weight:500}
+nav a,nav .link{display:inline-flex;gap:7px;align-items:center;color:#253957;font-size:14px}
+nav .ic{color:var(--accent)}nav #restore{border-left:1px solid var(--line);padding:0 2px 0 23px;min-height:20px;color:var(--sub)}
+.link{background:none;border:0;border-radius:0;color:var(--accent);font-size:var(--small);font-weight:600;min-height:28px}
+#count{min-width:21px;padding:0 5px;line-height:21px;text-align:center;font-size:12px;font-weight:700;border-radius:20px;background:var(--accent);color:white}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:20px auto;display:flex;width:100%;align-items:center;aspect-ratio:1200/180;border-radius:var(--r);background:#fcefd9}
+.coast{position:absolute;z-index:-1;right:0;bottom:0;width:100%}
+.hero>div{padding-left:3.4%}
+h1{font-size:37px;line-height:1.22;letter-spacing:2px;color:#192b49;font-weight:750}
+.hero p{margin-top:7px;font-size:15px;color:#384662;letter-spacing:.2px}
+.dateLine{justify-content:start;gap:7px;color:#27375c;font-size:14px;margin-top:18px;font-weight:600}
+.dateLine span{font-size:12px;padding-left:12px;border-left:1px solid #a6a5ab;color:#504c58;font-weight:400;margin-left:4px}
+.cols{display:grid;grid-template-columns:minmax(0,2.02fr) minmax(339px,1fr);gap:22px;align-items:start}
+.panel{border-radius:var(--r);border:1px solid #e0e7e2;background:#fff;box-shadow:0 4px 12px #32261408,0 1px 3px #32261404}
+#form{min-width:0;padding:24px 28px 21px}
+.group+.group{margin-top:24px}
+.group>.line{min-height:30px;margin-bottom:12px}
+.num{display:grid;place-content:center;font-weight:650;font-size:14px;width:25px;height:25px;background:#eaf0ff;color:#1e40af;border-radius:9px}
+.link .ic{width:16px;height:16px}
+.grid{display:grid;gap:10px}
+.services{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.services button{position:relative;justify-content:flex-start;text-align:left;gap:11px;font-size:16px;font-weight:650;padding:16px 14px;min-height:80px}
+.mark{width:39px;height:39px;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke:#32488a;fill:none}
+.mark.m1{stroke:#724390}.mark.m2{stroke:#256079}
+.services small,#editFrom{display:block;margin-top:5px;color:var(--sub);font-size:var(--small);font-weight:400}
+.services i{position:absolute;display:grid;place-items:center;right:10px;top:10px;border-radius:50%;background:var(--accent);color:white;width:17px;height:17px}
+.services i .ic{width:14px;stroke-width:3}
+.services button:disabled:not([aria-pressed=true]){opacity:.53}
+.grid button:not(:disabled):hover{background:#f4f7ff;border-color:#9eb2f8}
+.grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:#eef4ff;color:#183b99}
+.switch{display:flex;padding:3px;background:#f3f4f6;border-radius:9px;gap:1px}
+.switch button{border:0;font-size:13px;font-weight:500;padding:4px 11px;border-radius:6px;color:#536079;background:none}
+.switch .ic{width:15px;height:15px}
+.switch [aria-pressed=true]{color:#1d4ed8;background:#fff;box-shadow:0 1px 4px #15294f23;font-weight:600}
+.dates{grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.dates button,.times button{flex-direction:column;gap:0;min-height:94px;font-size:14px;color:#46546c}
+.dates button b{line-height:1.24;font-weight:640;font-size:24px;color:#1b2a44;margin-block:3px}
+.dates span,.times span{font-size:var(--small);color:#2d5077;font-weight:500}
+.dates button[aria-pressed=true],.dates button[aria-pressed=true]:not(:disabled):hover{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 7px #1f49a431}
+.dates button[aria-pressed=true] :is(b,span){color:#fff}
+:is(.dates,.times) button:disabled{background:#f4f4f4;border-color:#edeef1;color:#717782}
+:is(.dates,.times) button:disabled :is(b,span){color:#6b7280}
 .times{grid-template-columns:repeat(4,minmax(0,1fr))}
-.times button{padding:11px 3px;font:600 15px/1.3 Arial,sans-serif}
-.times span{display:block;font:500 12px/1.5 "Microsoft YaHei UI",sans-serif;color:var(--pine);margin-top:5px}
-.times :disabled span{color:#717e78}
-.primary,.primary:hover:not(:disabled){background:var(--pine);color:white;border-color:var(--pine)}
-.primary:hover:not(:disabled){background:#005644}.primary:disabled{background:#d8e6df;border-color:#d8e6df;color:#517366}
-.checkout{border-top:1px solid #e4ebe6;padding-top:16px;margin-top:21px;flex-wrap:wrap}
-#submit{min-width:126px;min-height:46px;font-size:15px}
-#message{color:var(--muted);flex:1;min-width:150px;font-size:13px}
-#message[data-kind=error]{color:var(--rust);font-weight:600}
-#message[data-kind=ok]{color:var(--pine);font-weight:600}
-#editing{background:#fff4df;color:#75410e;border-radius:10px;margin-bottom:16px;padding:6px 11px;font-size:13px}#editing button{color:#75410e;text-decoration:underline}
-[hidden]{display:none!important}
-#mine{padding:21px 21px 19px}
-.badge{font-size:13px;color:var(--pine);background:#e5f5ec;padding:3px 10px;border-radius:24px}
-.ticket{padding-top:18px;margin-top:17px;border-top:1px dashed #cbdad2}
-.ticket code{font:600 13px/1.5 Consolas,monospace;letter-spacing:.03em;color:#4c6e65}
-.when{margin:10px 0 4px;font-size:16px;font-weight:600;color:var(--pine)}
-.prep{background:#f5f8f5;border-radius:12px;padding:13px 15px;margin:16px 0 12px}
-.prep .line{margin-bottom:5px}.prep small{color:var(--pine);font-size:12px}
-label{display:flex;cursor:pointer;min-height:32px;align-items:center;gap:9px;font-size:14px;color:#36564f}
-input{width:17px;height:17px;margin:0;cursor:pointer}input:checked+span{text-decoration:line-through;color:#677e78}
-.ticket .actions{gap:8px}.ticket button{flex:1;font-size:13px;min-height:38px}
-.edit{color:var(--pine)}.cancel{color:#75524b}.cancel:hover:not(:disabled){background:#fdf5f1;border-color:#d9a89d}
-.note{font-size:13px;color:#576e66;margin:16px 3px;line-height:1.8}.note b{color:#2d5045}
-.empty{padding:26px 0 15px;color:var(--muted)}footer{padding:17px 0 24px;font-size:12px;color:#60776f;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
-dialog{color:var(--ink);width:min(410px,92vw);border:0;border-radius:18px;padding:26px;box-shadow:0 12px 64px #182f2f33}
-dialog::backdrop{background:#0b292978;backdrop-filter:blur(3px)}
-dialog p{white-space:pre-line;line-height:1.9;color:var(--muted);margin:14px 0 20px;overflow-wrap:anywhere}
-dialog .actions{justify-content:flex-end}dialog button{min-width:90px}
-#confirm.danger{background:#984325;border-color:#984325}
-@media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr) 305px;gap:14px}.panel,#mine{padding:17px}.wrap{width:96%}.services button{gap:6px;padding:11px 7px}.services svg{width:24px}.times button{font-size:14px}.times{gap:6px}.hero svg{right:-45px}.dates{gap:5px}}
-@media(max-width:890px){.cols{grid-template-columns:1fr}.wrap{width:min(94%,730px)}.hero{padding:21px 20px}.hero svg{right:-115px}.hero p{max-width:53%}.head{flex-wrap:wrap;padding:10px 0}.brand{font-size:18px;gap:8px}.brand svg{width:36px;height:36px}.actions{gap:8px}}
-@media(max-width:620px){.head{gap:6px}.brand{font-size:16px}.head .actions{width:100%;justify-content:space-between;font-size:13px;min-height:32px}.head .text{padding:0 3px;min-height:32px}.hero{margin:12px 0;padding:17px 15px}.hero svg{right:-36px;height:82%}.hero p{font-size:12px;max-width:54%}.hero p span{display:block}.hero p i{display:none}.hero h1{font-size:28px}.panel,#mine{padding:16px}.services{gap:6px}.services button{text-align:center;display:grid;justify-items:center;gap:5px;padding:11px 1px;font-size:13px}.services small{font-size:11px}.group+.group{margin-top:18px}.dates{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dates button{padding:7px 1px}.dates b{font-size:19px;margin:2px 0}.times{grid-template-columns:repeat(2,minmax(0,1fr))}.group>.line{gap:5px}.group h2{font-size:16px;gap:7px}.group small{font-size:12px}.group .services small{font-size:11px}.checkout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#submit{width:100%}.demo{font-size:11px;padding:3px 6px}.note{margin-bottom:0}}
-@media(max-width:375px){.panel,#mine{padding:12px}.group .services small{font-size:10px}.services button{font-size:12px}.brand{font-size:15px}.brand svg{width:32px}.hero svg{right:-33px;height:64%}.hero p{max-width:50%}.group>.line{flex-wrap:wrap}.group h2{font-size:15px}}
+.times button{gap:6px;color:#202d43;min-height:74px;font-size:16px;font-weight:620}
+.times button span{display:flex;align-items:center;gap:5px}
+.times button:not(:disabled) span:before{content:"";display:inline-block;border-radius:50%;width:6px;height:6px;background:#14805d}
+.times button.warning:not(:disabled) span:before{background:#bf5b0e}
+.times button.warning span{color:var(--warm)}
+.times em{font-size:12px;font-style:normal;background:#fef3c7;border-radius:5px;color:#92400e;padding:0 5px}
+#week table{border-spacing:5px 4px;table-layout:fixed;width:100%;font-size:14px}
+#week th{font-weight:500;color:var(--sub);font-size:13px}#week b{margin-left:4px;color:var(--ink)}
+#week td{padding:0;text-align:center}
+#week td button{width:100%;border:0;border-radius:7px;color:#1e40af;background:#eff6ff;font-size:16px;font-weight:600;min-height:43px}
+#week .off,#week td button:disabled{background:#f2f2f3;color:#687182;font-size:13px;font-weight:400;border-radius:6px}
+#week td button.warning{background:#fef3c7;color:#92400e}
+.pair{font-size:14px;gap:4px;border-radius:10px;background:#eff4ff;color:#1a438d;padding:8px 14px;margin-top:14px}
+.pair button{flex-shrink:0;min-height:32px}
+.pair:not([hidden])+.checkout{margin-top:14px}
+#week td button:is([aria-pressed=true],:hover):not(:disabled){background:var(--accent);color:white}
+#week td button.warning:is([aria-pressed=true],:hover):not(:disabled){background:#92400e;color:white}
+.times button.warning[aria-pressed=true]:not(:disabled){background:#fff7df;border-color:#bf6509;box-shadow:inset 0 0 0 1px #bf6509;color:#89400f}
+#submit[data-blocked=yes]{background:#92400e}
+#submit[data-blocked=yes]:hover{background:#713309}
+#week sup{font-size:12px}#week .off span{writing-mode:vertical-rl;letter-spacing:.15em}
+.key{font-size:13px;color:var(--sub);margin-top:6px}
+.checkout{margin-top:24px;border-top:1px solid #e8e8ec;padding-top:18px;min-height:65px}
+#message,.key{color:#526179;font-size:14px}
+#message[data-kind=ok]{color:var(--accent);font-weight:600}
+#message[data-kind=error],#message[data-kind=warn],.clash{color:var(--warm)}
+#seeTicket{display:inline-block;font-size:13px;font-weight:600;margin-top:4px}
+.primary{background:var(--accent);color:white;border:0;min-height:47px;padding-inline:23px;font-size:16px;gap:11px;font-weight:600;flex-shrink:0}
+.primary:not(:disabled):hover{background:#183fac}.primary:disabled{background:#e6e9f1;color:#5b6474}
+#editing{padding:12px 14px;border-radius:11px;background:#faf5ed;color:#804319;margin-bottom:16px}
+#editing .link{flex-shrink:0}
+#mine{padding:23px 21px 20px}
+.mineTitle{margin-bottom:17px}
+.mineTitle .ic{width:22px;height:22px;color:var(--accent)}
+#total{font-size:13px;color:#364764;background:#f1f3f8;border-radius:17px;padding:4px 10px}
+.ticket{position:relative;isolation:isolate;border:1px solid #dce2ea;border-radius:14px;scroll-margin:18px}
+.ticket+.ticket{margin-top:18px}
+.stub{border-radius:14px 14px 0 0;background:radial-gradient(ellipse at bottom right,#ffffff0d 0 37%,transparent 37.6%),repeating-radial-gradient(ellipse 130px 125px at 109% 145%,transparent 0 10px,#ffffff10 11px 12px,transparent 13px 18px),linear-gradient(110deg,#1e293b,#374965);color:white;padding:17px 20px 23px;position:relative;margin:-1px -1px 0}
+.stub h3{font-size:19px}
+.stub code{font:600 14px/1.4 Consolas,monospace;letter-spacing:1.15px;color:#edf0f7}
+.stub p{display:flex;gap:9px;align-items:center;font-size:14px;color:#f3f6fe;margin-top:6px}
+.stub .when{font-size:15px;margin-top:12px;font-weight:600;word-spacing:3px}
+.stub .ic{width:16px;height:16px}
+.stub:after{position:absolute;content:"";bottom:7px;left:15px;right:15px;border-bottom:1px dashed #c6d7f1a6}
+.stub:before{position:absolute;content:"";bottom:0;left:0;right:0;height:16px;background:radial-gradient(circle at 0 50%,white 7.5px,transparent 8px),radial-gradient(circle at 100% 50%,white 7.5px,transparent 8px)}
+.prep{padding:16px 18px 10px}.prepared{color:var(--accent);font-size:13px}
+.track{width:100%;height:5px;margin:10px 0 9px;background:#e9edf5;border-radius:3px}
+.track i{display:block;background:#3864d5;height:100%;border-radius:3px}
+.prep label{display:flex;gap:10px;align-items:center;font-size:14px;min-height:34px;color:#2a374f}
+.prep label:hover{color:var(--accent)}input[type=checkbox]{appearance:none;margin:0;width:18px;height:18px;flex-shrink:0;border-radius:5px;border:1.5px solid #94a0b4;cursor:pointer;display:grid;place-content:center}
+input:checked{background:var(--accent);border-color:var(--accent)}
+input:checked:before{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+input:checked+span{color:var(--accent)}
+.actions{align-items:stretch}.ticket .actions{padding:0 18px 17px}
+.actions button{flex:1;min-height:40px;font-size:14px;font-weight:550;border-radius:9px}
+.edit{color:var(--accent);background:#eff4ff;border-color:#cbd8ff}.edit .ic{width:16px}
+.cancel{color:#664747}.cancel:hover{color:#922e26}
+.note{margin-top:18px;padding:0 13px;color:#4a596e;font-size:13px;line-height:1.8}
+summary{display:flex;align-items:center;gap:7px;list-style:none;font-size:15px;font-weight:600;color:#30415a}
+summary:after{content:"";margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg)}
+.note ul{padding-left:22px;margin:7px 0}
+.empty{text-align:center;display:grid;gap:12px;justify-items:center;padding:28px 16px;color:var(--sub)}
+.empty .ic{width:38px;height:38px;color:var(--accent)}
+footer{font-size:13px;color:#5b6576;margin:26px 0;padding-bottom:18px}
+dialog{border:0;border-radius:21px;width:min(412px,92%);color:var(--ink);background:#fff;padding:26px;box-shadow:0 30px 80px #101f3a50;max-height:94dvh}
+dialog::backdrop{background:#121a3063;backdrop-filter:blur(3px)}
+#dialogIcon{display:grid;place-items:center;color:var(--accent);background:#ebf2ff;width:43px;height:43px;border-radius:14px}
+#dialogIcon .ic{width:24px;height:24px}
+#cross{border:0;color:#465570;width:36px;height:36px;background:#f2f4f8;border-radius:50%}
+dialog h2{font-size:22px;margin:15px 0 14px}#dialogInfo h3{font-size:16px}
+dialog p{font-size:14px;line-height:1.7;color:var(--sub);margin:12px 0}
+.recap{padding:13px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;background:#f3f4f6;border-radius:12px;gap:6px;margin-top:12px;word-spacing:3px}
+.recap span,.recap small{grid-column:1/-1}
+.recap b{font-size:14px;color:#354360}
+.recap small{color:var(--accent);font-weight:600}
+dialog .actions{margin-top:21px}dialog .actions button{min-height:46px;font-size:15px}
+.danger,.danger:not(:disabled):hover{background:#aa3227}
+.docs{padding:13px 0;border-bottom:1px solid var(--line)}.docs h3{display:flex;align-items:center;gap:10px}.docs svg{width:28px;height:28px}
+.docs p{margin:3px 0 0 38px}.docs ul{font-size:14px;line-height:1.8;padding-left:20px;margin:8px 0 0 16px}
+@media(max-width:1130px){
+ .wrap{width:95%}.cols{gap:16px;grid-template-columns:minmax(0,1.95fr) minmax(312px,1fr)}#form,#mine{padding:18px}
+ .services button{padding:12px 8px;gap:6px;font-size:15px}.mark{width:30px;height:30px}.services i{top:6px;right:5px;width:14px;height:14px}
+ .grid{gap:7px}.times button{font-size:14px}.hero{margin:16px auto}.dateLine{margin-top:12px}h1{font-size:31px}
+ .stub{padding-inline:15px}.stub .when{font-size:14px;word-spacing:0}.note{padding:0 3px}
+}
+@media(max-width:930px){
+ .wrap{width:min(94%,770px)}.cols{grid-template-columns:1fr}.head{height:65px}.hero{height:137px;aspect-ratio:auto}.coast{width:930px;right:-64px}
+ .hero>div{padding-left:24px}.hero p{font-size:14px}.brand{font-size:18px}.brand svg{width:36px}nav{gap:16px}nav #restore{padding-left:15px}
+ #mine{scroll-margin-top:14px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));align-items:start;gap:16px}.ticket+.ticket{margin:0}
+ .note{padding:0 8px}
+}
+@media(min-width:931px) and (max-width:1020px){
+ .services i{top:4px;right:4px;width:12px;height:12px}
+ .services button{padding-inline:6px;gap:6px;font-size:14px}
+ .services small{font-size:12px}
+}
+@media(max-width:710px){
+ .wrap{width:94%}.demo,nav .ic{display:none}.hero{isolation:isolate;min-height:138px}.hero>div{padding-left:16px}
+ .coast{width:920px;right:-110px}.hero:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#fcefd9 3%,#fcefd9da 38%,#fcefd900 73%);z-index:-1}
+ .dates button{font-size:13px;min-height:81px}.dates button b{font-size:20px}.dates span{font-size:12px}.times button{font-size:14px}
+ .services button{flex-direction:column;gap:3px;text-align:center;padding:10px 2px}.mark{width:31px;height:31px}.services i{top:6px;right:6px}
+ #week th{font-size:12px}#week b{display:block}#week table{border-spacing:3px}#week td button{min-height:41px}
+ nav{gap:10px}nav a,nav .link{font-size:13px}nav #restore{padding-left:10px}
+ .times{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{flex-wrap:wrap;font-size:13px}
+ .group+.group{margin-top:18px}.dateLine{font-size:13px}.dateLine span{display:none}
+ footer{flex-direction:column;gap:3px;text-align:center;margin:20px auto;font-size:12px}
+}
+@media(max-width:560px){
+ :root{--r:15px;--small:12px}.wrap{width:calc(100% - 24px)}.brand{gap:6px;letter-spacing:0;font-size:16px}.brand svg{width:32px}
+ .head{height:auto;min-height:58px;flex-wrap:wrap;gap:2px;padding:9px 0 7px}
+ nav{width:100%;padding:6px 2px 0}.demo{display:block;margin-left:5px;font-size:11px}.head nav .ic{display:block;width:15px;height:15px}
+ nav #restore{padding-left:0;border:0}nav a,nav .link{min-height:29px;font-size:13px;gap:4px}#count{font-size:11px;line-height:18px;min-width:18px}
+ .hero{min-height:139px;margin:13px auto}.hero>div{padding:0 0 0 15px;max-width:55%}
+ .coast{width:933px;right:-131px}.hero:after{background:linear-gradient(90deg,#fcefd9 0,#fcefd9eb 24%,#fcefd961 56%,transparent 72%)}
+ h1{font-size:25px;letter-spacing:1px}.hero p{max-width:145px;font-size:13px;margin-top:5px;text-wrap:balance}
+ .dateLine{margin-top:9px;gap:4px;font-size:12px;white-space:nowrap}.dateLine .ic{width:14px;height:14px}
+ #form,#mine{padding:16px 13px}h2{font-size:16px;gap:7px}.num{width:22px;height:22px;border-radius:7px;font-size:13px}
+ .cols{gap:14px}.grid{gap:6px}.group>.line{margin-bottom:9px}.services button{font-size:14px}.services small{font-size:11.5px;margin-top:3px}
+ .dates{gap:4px}.dates button{min-height:83px;border-radius:8px;font-size:12px}.dates b{font-size:18px}.dates span{font-size:11px;line-height:1.2;display:grid;place-items:center;min-height:26px;white-space:normal;max-width:3.5em;text-wrap:balance}
+ .dates button:disabled span{max-width:2.2em}
+ .times button{font-size:15px;min-height:65px;gap:4px}
+ .switch button{padding:5px 7px;font-size:12px;gap:3px}.switch .ic{width:13px;height:13px}
+ .checkout{flex-direction:column;align-items:stretch;margin-top:18px;padding-top:12px;text-align:center}
+ #message{font-size:13px}.primary{min-height:46px}.key{flex-wrap:wrap;gap:1px;font-size:12px;margin-top:8px}
+ #week table{border-spacing:2px}#week th:first-child{width:39px;font-size:11px}.off span{font-size:12px}#week td button{font-size:13px}
+ #editName{font-size:14px}#editFrom{font-size:11px}
+ .mineTitle{margin:0 2px 13px}.prep label{min-height:39px}.actions button{min-height:44px}
+ .note ul{margin:6px 0;line-height:1.7}.note li+li{margin-top:3px}
+ dialog{padding:19px}dialog h2{font-size:19px}.recap{font-size:14px;word-spacing:1px;padding:12px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 18px)}.brand{font-size:15px}
+ .hero>div{padding-left:11px}.coast{right:-156px}.dateLine .ic{display:none}
+ .hero:after{background:linear-gradient(90deg,#fcefd9 0,#fcefd9f0 31%,#fcefd999 55%,transparent 74%)}
+ #form,#mine{padding:13px 10px}.services button{font-size:13px}.services small{font-size:10.5px}.services i{width:12px;height:12px;right:4px}
+ .dates{gap:3px}.dates span{letter-spacing:-.2px;font-size:10.5px;line-height:1.25}.dates button b{font-size:18px}
+ .dates button{min-height:80px}.switch button{padding:4px 6px}
+ .stub{padding-inline:13px}.stub .when{font-size:13px}.prep{padding:14px}
+ .recap{padding:11px 9px;font-size:13px}#dateTitle{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:931px) and (min-height:780px){#form{position:sticky;top:12px}}
+@media(forced-colors:active){input[type=checkbox]{appearance:auto}button[aria-pressed=true]{outline:2px solid ButtonText;outline-offset:-3px}}
+
+.brand b{letter-spacing:.4px}
+.demo{border:1px solid #e2e5eb}
+#count{background:#e8efff;color:#183c93}
+.dateLine span{color:#4e5062}
+.stub{background:linear-gradient(112deg,#1e293b 0%,#25334d 56%,#303f5a);overflow:hidden}
+.stub .passart{position:absolute;bottom:8px;right:0;width:106px;height:82px;color:#b9d0fb;opacity:.25;pointer-events:none}
+.stub h3,.stub p,.stub code{position:relative}
+.stub code{font-size:14px;color:#fff2d9;letter-spacing:1.4px}
+#total{font-weight:600;color:#3a4762}
+.prepared,#message[data-kind=ok],input:checked+span{color:#176646}
+.track i,input:checked{background:#197659;border-color:#197659}
+.primary:not(:disabled){box-shadow:0 3px 8px #1c3f8426}
+.primary:not(:disabled):active{transform:translateY(1px)}
+.recap.origin{background:#f3f4f6;border-left:4px solid #8793a6}
+.origin b,.origin small{color:#444e62}
+.recap.destination,.recap.booking{background:#eff6ff;border-left:4px solid #2563eb}
+.destination b,.destination small,.booking small{color:#1e40af}
+.week-note,.times em{color:#92400e}
+.times button.warning:not(:disabled){background:#fffbef;border-color:#edd9ad}
+.times button.warning:not(:disabled)[aria-pressed=true]{border-color:#bf6509;background:#ffefc5}
+#week td button.warning:is([aria-pressed=true],:hover):not(:disabled){background:#ad4807;color:white;box-shadow:inset 0 0 0 1px #9b420b}
+#week td button.warning{font-weight:750}
+#week td button.warning sup{font-size:13px}
+#week td button:not(:disabled,[aria-pressed=true],.warning):hover{background:#dbeaff;color:#123983;box-shadow:inset 0 0 0 1px #7c9dea}
+#week td button[aria-pressed=true]:not(:disabled,.warning){color:white;background:#1d4ed8}
+#week td button:not(:disabled,.warning){font-weight:700}
+#week .off,#week td button:disabled{color:#636977}
+#week td button:disabled{background:repeating-linear-gradient(135deg,#f5f5f5 0 5px,#eeeeef 5px 6px)}
+#week sup{vertical-align:baseline;font-size:13px;font-weight:800}
+dialog:focus-visible{outline:none}
+#cross:focus-visible,#dismiss:focus-visible{outline:2px dashed #485669;outline-offset:3px}
+.fullAfter{font-style:normal;color:#353f57;white-space:nowrap;margin-left:8px}
+@media(min-width:931px){.hero{border:1px solid #ede5d9}.hero>div{padding-left:3.7%}.dates button[aria-pressed=true]{box-shadow:0 4px 10px #224cc62b}.dates span{letter-spacing:.2px}}
+@media(max-width:420px){.stub .passart{width:88px;height:72px;opacity:.2}.hero p{color:#263b50}.dateLine{color:#13284b}.hero:after{background:linear-gradient(90deg,#fcefd9 0,#fcefd9ed 32%,#fcefd988 55%,transparent 74%)}}
+
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l2 .5m-2 3 2 .5m8-4 2-.5"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 .8 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5.5 12 4.5 4.5 9-9"/></symbol>
+<symbol id="dayIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 15h5"/></symbol>
+<symbol id="weekIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v18M3 10h18"/></symbol>
+<symbol id="ticketIcon" viewBox="0 0 24 24"><path d="M2 5h20v5a2.5 2.5 0 0 0 0 5v4H2v-4a2.5 2.5 0 0 0 0-5ZM15 6v2m0 3v2m0 3v2"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="editIcon" viewBox="0 0 24 24"><path d="M12 5H6q-2 0-2 2v11q0 2 2 2h11q2 0 2-2v-6M9 15l1-4L19 2l3 3-9 9zM17 4l3 3"/></symbol>
+</defs></svg>
 <header><div class="wrap head">
-<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#006952"/><circle cx="32" cy="14" r="5" fill="#ffce77"/><path d="M6 29Q13 28 19 13Q22 9 24 15L30 27L38 25Q42 26 42 29C26 36 16 23 6 32ZM7 35Q15 31 24 35Q35 39 41 33L41 36Q33 42 23 38Q15 35 8 38Z" fill="#faf6df"/></svg>青屿市民服务中心 <span class="demo">离线演示</span></div>
-<div class="actions"><a href="#mine">我的预约 <span id="count"></span></a><button class="text" id="restore">恢复演示</button></div>
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#2048aa"/><circle cx="32" cy="14" r="5.5" fill="#ffbd62"/><path d="M5 28Q14 26 19 12Q21 8 24 14L30 26L39 24Q43 25 43 28C27 36 15 21 5 31ZM6 34Q14 30 24 34Q35 38 42 32V36Q33 42 23 38Q16 35 6 38Z" fill="#fff9e8"/></svg><b>青屿市民服务中心</b><span class="demo">离线演示</span></div>
+ <nav aria-label="预约服务"><button class="link" id="guide"><svg class="ic"><use href="#book"/></svg>办事指南</button><a href="#mine" id="myLink"><svg class="ic"><use href="#ticketIcon"/></svg>我的预约<span id="count"></span></a><button class="link" id="restore"><svg class="ic"><use href="#reload"/></svg>恢复演示</button></nav>
 </div></header>
 <main class="wrap">
-<section class="hero"><h1>办事预约</h1><p>虚构城市体验站<i> · </i><span>仅使用模拟编号，不办理真实业务。</span></p>
-<svg viewBox="0 0 560 144" aria-hidden="true">
-<defs><linearGradient id="fog"><stop stop-color="#deeee7"/><stop offset="1" stop-color="#deeee7" stop-opacity="0"/></linearGradient></defs>
-<circle cx="421" cy="69" r="46" fill="#ffc875"/>
-<path d="M123 105L199 77Q216 69 229 75L276 91L322 66Q345 56 366 68L446 96L501 68L560 50V144H0Z" fill="#aed3c6"/>
-<path d="M0 116Q245 92 560 101V144H0Z" fill="#8dc7ba"/>
-<path d="M189 114H334M143 130H283M310 107H418M451 136H560M415 114H535" stroke="#e1f1dc" stroke-width="2" stroke-linecap="round"/>
-<path d="M248 131Q279 120 317 117L360 88L383 90L410 77L446 82L472 88L505 79L560 69V144H186Z" fill="#398a75"/>
-<path d="M335 144Q374 121 404 116Q448 112 481 93L560 85V144Z" fill="#196951"/>
-<g transform="translate(370 5)"><path d="M-19 93L-11 31H11L18 93" fill="#fff7d8"/><path d="M-14 51H13L15 66H-16Z" fill="#ca633d"/><path d="M-13 32V17H13V32ZM-20 17L0 3L20 17ZM-18 32H18V37H-18Z" fill="#175951"/><path d="M-8 20H-2V29H-8ZM2 20H8V29H2Z" fill="#ffe595"/><path d="M-4 93V79Q0 72 4 79V93Z" fill="#18594f"/><path d="M9 37L15 94H20L12 37Z" fill="#c4b88d" opacity=".5"/></g>
-<path d="M286 48q7-4 13 3q4-8 13-7M238 63q5-3 9 1q4-6 10-4M482 33q7-5 14 2q5-8 13-6" fill="none" stroke="#296353" stroke-width="2" stroke-linecap="round"/>
-<path d="M0 0H200V144H0Z" fill="url(#fog)"/>
-</svg></section>
+<section class="hero"><svg class="coast" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" fill="none" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="coastSky" x2=".14" y2="1">
+    <stop stop-color="#9ecaf7"/><stop offset=".41" stop-color="#f3e0d6"/><stop offset=".68" stop-color="#ffdfa0"/>
+  </linearGradient>
+  <linearGradient id="coastMist">
+    <stop offset=".22" stop-color="#fcefd9"/><stop offset=".322" stop-color="#fcefd9" stop-opacity=".98"/>
+    <stop offset=".445" stop-color="#fcefd9" stop-opacity=".63"/><stop offset=".585" stop-color="#fcefd9" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="coastWater" x2="0" y2="1">
+    <stop stop-color="#85c8f2"/><stop offset=".48" stop-color="#549bdd"/><stop offset="1" stop-color="#3475c6"/>
+  </linearGradient>
+  <linearGradient id="coastSun" x2="0" y2="1">
+    <stop stop-color="#ffa045"/><stop offset="1" stop-color="#ffdf87"/>
+  </linearGradient>
+  <linearGradient id="coastReef" x2=".2" y2="1">
+    <stop stop-color="#e2bc6b"/><stop offset=".56" stop-color="#89917c"/><stop offset="1" stop-color="#2d4869"/>
+  </linearGradient>
+  <linearGradient id="coastLeaf" x2="0" y2="1">
+    <stop stop-color="#486695"/><stop offset="1" stop-color="#162d51"/>
+  </linearGradient>
+  <g id="coastPine">
+    <path d="M-2 0L-1-17L1-22L2 0" fill="#21365b"/>
+    <path d="M0-49Q-5-32-9-29L-5-30Q-10-20-13-18L-8-19Q-12-12-17-8L-5-10L-7-7L3-9L16-7L11-14L7-19L13-18Q7-27 6-30L9-29Q3-40 0-49" fill="url(#coastLeaf)"/>
+    <path d="M0-49L-1-35L-4-30L-1-31L-3-25L-12-19L-5-22L-3-20L-15-9L-9-19L-13-18L-5-30L-9-29Z" fill="#90abba"/>
+  </g>
+  <g id="coastCypress">
+    <path d="M0 1V-18" stroke="#313557" stroke-width="2"/>
+    <path d="M0-54C-3-53-12-5-4-4Q1 0 6-6C11-13 3-54 0-54" fill="#274574"/>
+    <path d="M0-54Q-8-35-6-10L-3-25L0-22L-1-34Z" fill="#638bc5"/>
+  </g>
+  <g id="coastHouse">
+    <path d="M5 0V-22L18-36L31-22V0Z" fill="#ffefc7"/>
+    <path d="M31-22H69V0H31Z" fill="#e6cad1"/>
+    <path d="M31-22H69V-16L34-20V0H31Z" fill="#be9cab"/>
+    <path d="M48-29V-43H55V-29" fill="#e8dcc2"/><path d="M47-43H56V-40H47Z" fill="#b95d3c"/>
+    <path d="M18-38H59L74-22H31Z" fill="#c84e30"/>
+    <path d="M18-38H59L61-36H19L4-19H0Z" fill="#ffab5d"/>
+    <path d="M1-19L18-37L32-21H74" stroke="#913e2c" stroke-width="2"/>
+    <path d="M23-35L32-25M29-35L38-25M35-35L44-25M41-35L50-25M47-35L56-25M53-35L62-25" stroke="#ed8b50" stroke-width="1.4"/>
+    <path d="M13 0V-11Q18-17 23-11V0M16-25H20V-20H16ZM38-14H44V-6H38ZM49-14H55V-6H49ZM60-14H66V-6H60Z" fill="#475377"/>
+    <path d="M38-14V-7M49-14V-7M60-14V-7" stroke="#fae0a5" stroke-width="2"/>
+  </g>
+  <g id="coastBoat">
+    <path d="M-29 1Q-4 0 18 0L25-2L18 5H-20Z" fill="#223e66"/>
+    <path d="M-16 0L-11-4H7L13 0Z" fill="#ffbf6c"/>
+    <path d="M-4-2V-48" stroke="#354569" stroke-width="1.3"/>
+    <path d="M-2-44Q12-30 21-5Q12-8-2-6Z" fill="#fff9de"/><path d="M-7-36Q-11-18-24-5L-7-7Z" fill="#fffdf0"/>
+    <path d="M-7-36Q-9-17-14-8L-7-7ZM-2-44L4-8L-2-6Z" fill="#bad5eb"/>
+    <path d="M-4-49L-16-46L-4-44" fill="#db512e"/>
+    <path d="M-40 5H23L17 7H-32M-18 10H14L-6 12Z" fill="#f5f9ff"/>
+  </g>
+</defs>
+<path d="M0 0H1200V180H0Z" fill="url(#coastSky)"/>
+<circle cx="794" cy="72" r="55" fill="#fff6cd" opacity=".36"/>
+<circle cx="794" cy="72" r="44" fill="url(#coastSun)"/>
+<g fill="#fffdf0">
+  <path d="M392 38Q458 34 506 34Q515 23 536 26Q558 2 591 24Q607 20 618 29Q649 28 659 33L695 36Z" opacity=".85"/>
+  <path d="M922 44L982 38Q981 32 1002 31Q1010 19 1021 22Q1045-4 1070 24Q1099 23 1108 36L1150 39Z" opacity=".84"/>
+  <path d="M602 69Q656 63 690 64Q711 56 720 60Q745 60 766 66ZM764 75L825 72L859 74L874 77ZM1113 14Q1147 8 1175 10L1200 7V15ZM695 22L752 20L771 22Z" opacity=".72"/>
+</g>
+<path d="M308 103L456 53Q481 42 510 60L562 80L602 67Q616 61 632 68L656 78Q663 74 679 78L719 93L738 92L767 102L792 105L827 97L849 87L861 89L886 72L947 80L999 58L1012 60L1065 43L1112 61L1161 30L1200 25V112H308Z" fill="#c7bada"/>
+<path d="M356 108L452 72L509 87L545 80L570 86Q589 80 612 90L625 96L667 97L683 103L721 106L704 110H356ZM832 107L853 100L876 99L913 83L948 92L978 78L1008 81L1034 69L1054 72L1095 62L1116 64L1150 48L1200 49V112Z" fill="#899ac7"/>
+<path d="M0 106Q514 105 755 106H1200V180H0Z" fill="url(#coastWater)"/>
+<path d="M498 110H882M696 116H784M579 124H714M661 138H838M519 158H692" stroke="#f7fbff" stroke-width="1.2" opacity=".5"/>
+<path d="M777 106H815L802 108H769ZM750 112L822 111L829 113L773 114ZM768 117H810L806 119H756ZM785 122H820L810 124L772 123ZM759 127H807L803 128H772ZM774 132H812L796 134H767ZM757 138H786L780 140Z" fill="#ffefac"/>
+<path d="M430 107Q525 100 587 109L655 115L604 118L512 116L498 123L420 128Z" fill="#4f75b3"/>
+<path d="M491 117H623L648 119H567L552 122H518ZM590 153H630L612 155H580ZM704 154H735L738 156L694 157ZM685 169H746L722 171L678 170ZM521 132H611L585 135L529 134ZM692 127H732L717 128H687Z" fill="#f8f3ef" opacity=".7"/>
+<use href="#coastBoat" transform="translate(733 125) scale(.36)"/>
+<use href="#coastBoat" transform="translate(656 148) scale(.93)"/>
+<g stroke="#344365" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M677 42Q688 39 696 47Q701 36 713 35M723 52Q729 50 735 55Q738 48 745 47M854 22Q862 22 867 29Q873 20 881 21M987 55Q994 53 1000 57Q1003 50 1010 50"/>
+  <path d="M639 52Q646 51 650 55Q653 50 658 49M1042 34Q1047 32 1051 36Q1055 30 1060 31" stroke-width="1.5"/>
+</g>
+<path d="M729 180L775 167L821 144L870 129L914 117L976 104L1038 97L1094 79L1150 74L1200 47V180Z" fill="#657ca2"/>
+<path d="M967 121L1010 113L1055 98L1110 101L1164 82L1200 68V111L1121 131Z" fill="#f6b770"/>
+<use href="#coastHouse" transform="translate(1038 98) scale(.44)"/>
+<use href="#coastHouse" transform="translate(1073 96) scale(.51)"/>
+<use href="#coastCypress" transform="translate(1113 96) scale(.72)"/>
+<use href="#coastCypress" transform="translate(1121 93) scale(.52)"/>
+<use href="#coastHouse" transform="translate(1122 98) scale(.72)"/>
+<use href="#coastPine" transform="translate(1169 93) scale(1.07)"/>
+<use href="#coastPine" transform="translate(1183 89) scale(1.37)"/>
+<path d="M956 119C991 107 1002 120 1019 108Q1045 89 1079 105Q1091 94 1107 100Q1125 81 1141 95Q1175 80 1200 78V145H966Z" fill="#414d79"/>
+<use href="#coastCypress" transform="translate(970 122) scale(.88)"/>
+<use href="#coastCypress" transform="translate(960 125) scale(.64)"/>
+<use href="#coastHouse" transform="translate(974 126) scale(.96)"/>
+<use href="#coastCypress" transform="translate(1054 126) scale(.79)"/>
+<use href="#coastHouse" transform="translate(1060 119) scale(.68)"/>
+<path d="M813 149L861 124Q902 114 944 124C1020 127 1086 113 1114 112Q1167 105 1200 89V180H764Z" fill="#e8a166"/>
+<path d="M808 147Q838 139 862 135Q900 122 939 124Q970 128 998 126L1034 127L982 136L912 133L847 144Z" fill="#ffd896"/>
+<g transform="translate(914 0)">
+  <path d="M-21 126L-13 53H13L21 126Z" fill="#fff8de"/>
+  <path d="M-15 72H15L17 89H-17ZM-19 105H19L21 119H-21Z" fill="#e35536"/>
+  <path d="M5 54L9 124H21L13 54Z" fill="#343b66" opacity=".25"/>
+  <path d="M-13 57L12 66L13 54H-13Z" fill="#373c36" opacity=".21"/>
+  <path d="M-6 124V113Q-6 104 1 104Q7 104 7 113V124ZM-3 78Q0 75 3 78V85H-3ZM-3 94Q0 91 3 94V101H-3Z" fill="#19284a"/>
+  <path d="M-3 112V122M-1 112V122" stroke="#687599"/>
+  <path d="M-24 123H24V127H-24ZM-29 127H29V130H-29ZM-14 57H14L21 51H-21Z" fill="#293457"/>
+  <path d="M-26 128H0M-21 124H3" stroke="#a399cd" stroke-width="1.5"/>
+  <path d="M-11 48V31H11V48" fill="#ffb853"/><path d="M-5 46V32H2V46Z" fill="#fff1a0"/>
+  <path d="M-14 32V29L-11 28Q-10 21-2 19H2Q10 21 11 28L14 29V32ZM-15 44H15V50H-15ZM-21 49H21V52H-21Z" fill="#14274b"/>
+  <path d="M-11 28Q-9 20 0 19Q-5 22-5 28Z" fill="#607ea5"/>
+  <path d="M0 19V10M-10.8 32V45M-4.4 32V45M4.4 32V45M10.8 32V45" stroke="#14274b" stroke-width="2.2"/>
+  <circle cy="12" r="2" fill="#14274b"/>
+  <path d="M-20 49V41H20V49M-15 42V49M15 42V49M-12 28H12" stroke="#14274b" stroke-width="1.4"/>
+  <path d="M-21 49H7M-13 30H-2" stroke="#7088ac"/>
+</g>
+<path d="M689 180L749 166L784 151L805 150L834 139L865 136L885 143L926 151L980 157V180Z" fill="#203a66"/>
+<path d="M695 180L749 166L784 151H805L776 156L747 173L742 180ZM790 177L814 148L835 139L865 136L844 143L841 155L831 150L821 161ZM850 174L872 143L888 145L883 156L900 166Z" fill="#7d86a4"/>
+<path d="M700 179L734 167L739 171L761 163L743 174L737 173L718 179M756 159L792 149L782 153L802 154M814 151L842 137L864 136L842 141L837 146Z" fill="#c0b2b0"/>
+<path d="M796 155Q829 141 840 141L815 147L831 141L808 145L852 133Q876 124 896 130L926 132Q964 134 996 125L1029 124L1070 111L1081 116L1200 96V180H881Q898 166 936 152L900 153L927 147L892 141L842 143Z" fill="url(#coastReef)"/>
+<path d="M880 180Q913 156 1039 143Q1081 132 1016 132Q961 133 911 130Q944 136 998 136Q1036 136 1004 141Q900 148 847 180Z" fill="#f8e5ae"/>
+<path d="M897 180Q917 163 1010 145L945 155L870 180Z" fill="#e4ba7d"/>
+<path d="M861 141Q881 144 920 143M981 157L1029 151M1010 131Q1046 120 1062 121M965 126Q987 121 1000 123" stroke="#ffc78b" stroke-width="2.4"/>
+<path d="M883 139L902 142L891 146L853 143ZM1059 134Q1070 115 1090 130Q1098 108 1113 119Q1134 104 1148 113L1200 109V180H904Q921 170 937 171Q945 157 964 165Q978 153 994 157Q1001 141 1022 148Q1032 127 1059 134" fill="#3a5382"/>
+<use href="#coastPine" transform="translate(1112 151) scale(1.02)"/>
+<use href="#coastPine" transform="translate(1143 148) scale(1.7)"/>
+<use href="#coastPine" transform="translate(1185 150) scale(2.56)"/>
+<path d="M958 180Q971 159 985 170Q998 147 1015 160Q1024 145 1040 151Q1052 129 1071 144Q1079 136 1092 141Q1101 126 1119 130Q1128 111 1144 130Q1188 119 1200 122V180Z" fill="#1e375d"/>
+<path d="M777 180Q785 172 802 176L796 167L814 172L815 158L823 169L834 156L832 172L851 166L840 180ZM1002 180L1039 161L1036 172L1062 149L1056 172L1087 161L1080 180ZM1154 180L1158 152L1173 168L1183 137L1184 166L1200 154V180Z" fill="#817c80"/>
+<g fill="#ffbe56">
+  <circle cx="1016" cy="162" r="3"/><circle cx="1001" cy="169" r="2"/><circle cx="1029" cy="166" r="2"/>
+  <circle cx="1092" cy="151" r="3"/><circle cx="1102" cy="155" r="2.3"/><circle cx="1093" cy="160" r="2"/>
+  <circle cx="809" cy="167" r="2.8"/><circle cx="828" cy="165" r="2"/>
+</g>
+<path d="M0 0H1200V180H0Z" fill="url(#coastMist)"/>
+</svg>
+<div>
+<h1>办事预约</h1>
+<p>先选时间，再备材料，按约到窗口办理。</p>
+<div class="dateLine"><svg class="ic"><use href="#calendar"/></svg>2027 年 3 月 1 日 — 7 日<span>模拟开放周</span></div>
+</div></section>
 <div class="cols">
 <section class="panel" aria-label="办事预约" id="form">
-<div class="line" id="editing" hidden><b id="editName"></b><button class="text" id="abort">退出改期</button></div>
-<div class="group"><div class="line"><h2 id="h1"><span class="num">1</span>选择事项</h2><small>每次预约一项</small></div><div class="grid services" role="group" aria-labelledby="h1" id="services"></div></div>
-<div class="group"><div class="line"><h2 id="h2"><span class="num">2</span>选择日期</h2><small>2027 年 3 月 · 演示周</small></div><div class="grid dates" id="dates" role="group" aria-labelledby="h2"></div></div>
-<div class="group"><div class="line"><h2 id="h3"><span class="num">3</span>选择时段</h2><small>每档 60 分钟</small></div><div class="grid times" role="group" aria-labelledby="h3" id="times"></div></div>
-<div class="line checkout"><p id="message" role="status" aria-live="polite"></p><button id="submit" class="primary" disabled>预约办理</button></div>
+ <div class="line" id="editing" hidden><div><b id="editName"></b><small id="editFrom"></small></div><button class="link" id="abort">退出改期</button></div>
+ <div class="group"><div class="line"><h2 id="h1"><span class="num">1</span>选择事项</h2><button id="materials" class="link">查看所需材料<svg class="ic"><use href="#arrow"/></svg></button></div><div class="grid services" role="group" aria-labelledby="h1" id="services"></div></div>
+ <div class="group"><div class="line"><h2 id="h2"><span class="num">2</span><span id="dateTitle">选择日期</span></h2><div class="switch" role="group" aria-label="查看排班"><button id="daily" aria-pressed="true"><svg class="ic"><use href="#dayIcon"/></svg>按天</button><button id="weekly" aria-pressed="false"><svg class="ic"><use href="#weekIcon"/></svg>整周</button></div></div>
+ <div class="grid dates" id="dates" role="group" aria-labelledby="h2"></div>
+ <div id="week" hidden><div id="matrix"></div><div class="line key"><span>数字为余号，带 ! 表示撞期。</span><button class="link" id="weekNext">选最早可约时段</button></div></div></div>
+ <div class="group" id="dayTimes"><div class="line"><h2 id="h3"><span class="num">3</span>选择时段</h2><button class="link" id="nearest"><svg class="ic"><use href="#time"/></svg>选最早可约时段</button></div>
+ <div class="grid times" role="group" aria-labelledby="h3" id="times"></div></div>
+ <div class="line pair" id="pair" hidden><span id="pairText"></span><button id="pairPick" class="link"></button></div>
+ <div class="checkout"><div class="result"><p id="message" role="status" aria-live="polite"></p><button class="link" id="alternative" hidden></button><a href="#mine" id="seeTicket" hidden>查看预约单 →</a></div><button id="submit" class="primary" disabled>预约办理</button></div>
 </section>
-<div>
-<section class="panel" id="mine" tabindex="-1"><div class="line"><h2>我的预约</h2><span class="badge" id="total"></span></div><div id="list"></div></section>
-<div class="note"><b>预约须知</b><p>同一时段只能办理一项业务，同一事项每天限约一次。改期成功或取消后，原时段自动释放。</p></div>
+<aside>
+<section class="panel" id="mine" tabindex="-1"><div class="line mineTitle"><h2><svg class="ic"><use href="#ticketIcon"/></svg>我的预约</h2><span id="total"></span></div><div id="list"></div></section>
+<details class="note" open><summary><svg class="ic"><use href="#alert"/></svg>预约须知</summary><ul><li>同一时段限办一件事，同一事项每天限约一次。</li><li>改期成功后释放原名额，已勾选的材料会保留。</li></ul></details>
+</aside>
 </div>
-</div>
-<footer><span>青屿市 · 模拟服务大厅　不连接政务平台</span><span id="storage"></span></footer>
+<footer><span>青屿市为虚构城市，本演示不办理真实业务。</span><span id="storage"></span></footer>
 </main>
-<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogInfo"><h2 id="dialogTitle"></h2><p id="dialogInfo"></p><div class="actions"><button id="dismiss" autofocus>返回</button><button class="primary" id="confirm">确认</button></div></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogInfo"><div class="dlgBar"><span id="dialogIcon"></span><button type="button" id="cross" aria-label="关闭"><svg class="ic"><use href="#closeIcon"/></svg></button></div><h2 id="dialogTitle"></h2><div id="dialogInfo"></div><div class="actions"><button id="dismiss" autofocus>返回</button><button class="primary" id="confirm">确认</button></div></dialog>
+
 <script>
 'use strict';
 const $=id=>document.getElementById(id),copy=value=>JSON.parse(JSON.stringify(value));
 const {services,dates,times,initial}=JSON.parse($('fixture').textContent);
-const key='qy.civic.v1';
+const key='qy.civic.cobalt.v3';
 const base=(s,d,t)=>dates[d].closed?0:services[s].quota[(t+d)%4];
 function available(records,s,d,t){return base(s,d,t)-records.filter(b=>b.s===s&&b.d===d&&b.t===t).length}
 function collision(records,s,d,t){
@@ -155,7 +469,7 @@ function validate(obj){
  return true
 }
 let persisted=true,state=copy(initial),s=0,d=0,t=-1,editing=null;
-function storageNote(){ $('storage').textContent=persisted?'演示记录仅保存在本浏览器':'本地存储不可用，刷新后将恢复初始演示'}
+function storageNote(){ $('storage').textContent=persisted?'记录仅保存在本浏览器':'本地存储不可用，刷新后将恢复初始演示'}
 function load(){
  try{const stored=JSON.parse(localStorage.getItem(key));if(validate(stored))return stored}catch{}
  return copy(initial)
@@ -167,47 +481,140 @@ function save(next){
 save(load());
 const left=(s,d,t)=>available(state.bookings,s,d,t);
 window.Civic={snapshot:()=>copy(state),base,left};
-const icons=[
- '<rect x="2" y="5" width="28" height="22" rx="4"/><circle cx="11" cy="14" r="3"/><path d="M6 22q5-7 10 0M20 13h6M20 18h5"/>',
- '<rect x="5" y="3" width="22" height="23" rx="5"/><path d="M5 17h22M5 8h22M10 26v3M22 26v3M10 21h1M21 21h1"/>',
- '<path d="M16 8Q11 4 3 5v20q8-1 13 3q5-4 13-3V5q-8-1-13 3v20M7 11l5 1M7 16l5 1M20 12l5-1M20 17l5-1"/>'
-];
 function range(i){return times[i]+'–'+String(parseInt(times[i],10)+1).padStart(2,'0')+':00'}
+function compactWhen(day,slot){return '3月'+(day+1)+'日 '+dates[day].week+' '+range(slot)}
 function when(day,slot){return '3 月 '+(day+1)+' 日　'+dates[day].week+'　'+range(slot)}
+let weekMode=false;
+const svg=name=>'<svg class="ic" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const marks=[
+ '<rect x="2.5" y="6" width="27" height="21" rx="4" fill="#afceff"/><path fill="#fffcf2" d="M3 12h26v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><circle cx="11" cy="15" r="3" fill="#ffc680"/><path d="M6 23q5-8 10 0M20 16h5M20 21h4"/>',
+ '<path d="M9 23v5m14-5v5" stroke-width="4"/><rect x="5" y="3" width="22" height="23" rx="5" fill="#dac9f9"/><path d="M5 17h22v4q0 5-5 5H10q-5 0-5-5Z" fill="#fcfffa"/><path d="M5 8h22M10 21h1M21 21h1M13 5.5h6"/>',
+ '<path d="M16 9Q11 5 3 6v19q8-1 13 3 5-4 13-3V6q-8-1-13 3Z" fill="#e0f1fa"/><path d="M16 9v19q5-4 13-3V6q-8-1-13 3Z" fill="#a0d6eb"/><path d="M7 12l5 1M7 17l5 1M20 13l5-1M20 18l5-1"/>'
+];
+const mark=i=>'<svg class="mark m'+i+'" viewBox="0 0 32 32" aria-hidden="true">'+marks[i]+'</svg>';
+const current=()=>state.bookings.find(b=>b.id===editing);
+const same=(b,day,slot)=>b&&b.d===day&&b.t===slot;
+function detail(day,slot){
+ const n=left(s,day,slot), own=same(current(),day,slot);
+ const records=state.bookings.filter(b=>b.id!==editing);
+ const clash=records.find(b=>same(b,day,slot));
+ const dup=records.find(b=>b.s===s&&b.d===day);
+ const flag=clash?'撞期':dup?'当日已约':'';
+ const label=own?'原时段':!n?'已满':'余 '+n+' 号';
+ const reason=clash?'时段冲突，'+times[slot]+' 已约'+services[clash.s].name+'。':dup?'同一事项同日只能预约一次，已约 '+times[dup.t]+'。':'';
+ return {n,own,label,flag:n&&!own?flag:'',reason,ok:n&&!own&&!reason,blocked:!n||!!own}
+}
+function earliest(start=0){
+ for(let day=start;day<7;day++)for(let slot=0;slot<4;slot++)if(detail(day,slot).ok)return {day,slot};
+ return null
+}
+function pairSuggestion(){
+ // Only propose adjoining appointments in the same morning or afternoon.
+ const options=state.bookings.filter(b=>b.id!==editing&&(weekMode||b.d===d)).map(b=>{
+  const slot=b.t%2===0?b.t+1:b.t-1;
+  return {b,slot}
+ }).filter(({b,slot})=>detail(b.d,slot).ok).sort((a,c)=>a.b.d-c.b.d||a.slot-c.slot);
+ $('pair').hidden=true;
+ if(!options.length||t>=0)return;
+ const {b,slot}=options[0];
+ $('pairText').textContent=dates[b.d].week+' '+times[b.t]+' 已约'+services[b.s].name+'，可在'+(slot>b.t?'之后':'之前')+'连办。';
+ $('pairPick').textContent='选 '+times[slot]+' →';
+ $('pairPick').onclick=()=>pick(b.d,slot);
+ $('pair').hidden=false
+}
+function pick(day,slot){
+ if(!detail(day,slot).ok)return;
+ d=day;t=slot;sync(weekMode?'w'+d+'-'+t:'slot'+t);
+ $('submit').focus({preventScroll:true});
+ $('submit').scrollIntoView({block:'nearest'})
+}
+function suggest(){
+ const first=earliest();
+ if(first)pick(first.day,first.slot);
+ else message('本周暂无适合的时段。请查看我的预约。','warn')
+}
+$('nearest').onclick=$('weekNext').onclick=suggest;
+$('daily').onclick=()=>{weekMode=false;sync('daily')};
+$('weekly').onclick=()=>{weekMode=true;sync('weekly')};
 function message(msg='',kind=''){
- $('message').textContent=msg||(t<0?'请选择可办理的时段，再确认预约。':services[s].name+' · 3 月 '+(d+1)+' 日 '+times[t]);
- $('message').dataset.kind=kind
+ const issue=t>=0&&detail(d,t).reason;
+ const retry=$('alternative');
+ retry.hidden=true;$('seeTicket').hidden=kind!=='ok'||!msg.includes('成功')||!state.bookings.length;
+ if(issue&&(!msg||kind==='error')){
+  const next=earliest(d)||earliest();
+  if(next){
+   retry.hidden=false;
+   retry.textContent='改选 '+(d===next.day?'':dates[next.day].week+' ')+times[next.slot]+' →';
+   retry.onclick=()=>pick(next.day,next.slot)
+  }
+  if(!msg){msg=issue;kind='warn'}
+ }
+ if(!msg&&t<0)msg=weekMode?'在表中选择有余号的时段。':'选好时段后，请核对预约信息。';
+ if(!msg)msg=services[s].name+' · '+compactWhen(d,t);
+ $('message').textContent=msg;$('message').dataset.kind=kind;
+ $('submit').dataset.blocked=issue?'yes':'no';
+ $('submit').innerHTML=(issue?'核对冲突':editing?'确认改期':'预约办理')+svg('arrow')
+}
+function matrix(){
+ let h='<table><caption class="sr">本周'+services[s].name+'排班，点击余号选择时段</caption><thead><tr><th>开始</th>';
+ dates.forEach((day,j)=>{h+='<th scope="col">'+day.week+'<b>0'+(j+1)+'</b></th>'});
+ h+='</tr></thead><tbody>';
+ times.forEach((clock,i)=>{
+  h+='<tr><th scope="row">'+clock+'</th>';
+  dates.forEach((day,j)=>{
+   if(day.closed){if(i===0)h+='<td rowspan="4" class="off"><span>'+day.closed+'</span></td>';return}
+   const info=detail(j,i), chosen=j===d&&i===t;
+   const label=(day.week+' '+range(i)+' '+info.label+' '+info.flag).trim();
+   const display=info.own?'原档':!info.n?'满':info.n;
+   h+='<td><button id="w'+j+'-'+i+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+chosen+'" class="'+(info.flag?'warning':'')+'" '+(info.blocked?'disabled':'')+'>'+display+(info.flag?'<sup>!</sup>':'')+'</button></td>'
+  });
+  h+='</tr>'
+ });
+ $('matrix').innerHTML=h+'</tbody></table>';
+ $('matrix').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  [d,t]=b.id.slice(1).split('-').map(Number);sync(b.id)
+ })
 }
 function sync(focus){
- const old=state.bookings.find(v=>v.id===editing);
+ const old=current();
  $('editing').hidden=!old;
  $('editName').textContent=old?'正在改期 · '+old.id:'';
- $('services').innerHTML=services.map((v,i)=>'<button id="svc'+i+'" aria-pressed="'+(s===i)+'" '+(old?'disabled':'')+'><svg viewBox="0 0 32 32" aria-hidden="true">'+icons[i]+'</svg><span>'+v.name+'<small>'+v.zone+'</small></span></button>').join('');
+ $('editFrom').textContent=old?'原预约　'+compactWhen(old.d,old.t):'';
+ $('services').innerHTML=services.map((v,i)=>'<button id="svc'+i+'" aria-pressed="'+(s===i)+'" '+(old?'disabled':'')+'>'+mark(i)+'<span>'+v.name+'<small>'+v.zone+'</small></span>'+(s===i?'<i>'+svg('tick')+'</i>':'')+'</button>').join('');
+ $('daily').setAttribute('aria-pressed',String(!weekMode));$('weekly').setAttribute('aria-pressed',String(weekMode));
+ $('week').hidden=!weekMode;$('dates').hidden=$('dayTimes').hidden=weekMode;
+ $('dateTitle').textContent=weekMode?'选择日期和时段':'选择日期';
  $('dates').innerHTML=dates.map((v,i)=>{
   const sum=times.reduce((a,_,j)=>a+left(s,i,j),0);
   const info=v.closed||(sum?'余 '+sum+' 号':'已满');
   return '<button id="day'+i+'" aria-label="3月'+(i+1)+'日 '+v.week+' '+info+'" aria-pressed="'+(d===i)+'" '+(!sum?'disabled':'')+'>'+v.week+'<b>0'+(i+1)+'</b><span>'+info+'</span></button>'
  }).join('');
  $('times').innerHTML=times.map((v,i)=>{
-  const own=old&&old.d===d&&old.t===i,n=left(s,d,i);
-  return '<button id="slot'+i+'" aria-pressed="'+(t===i)+'" '+(!n||own?'disabled':'')+'>'+range(i)+'<span>'+(own?'原时段':n?'余 '+n+' 号':'已满')+'</span></button>'
+  const a=detail(d,i);
+  return '<button id="slot'+i+'" aria-pressed="'+(t===i)+'" class="'+(a.flag?'warning':'')+'" '+(a.blocked?'disabled':'')+'>'+range(i)+'<span>'+a.label+(a.flag?'<em>'+a.flag+'</em>':'')+'</span></button>'
  }).join('');
  services.forEach((v,i)=>$('svc'+i).onclick=()=>{s=i;t=-1;sync('svc'+i)});
  dates.forEach((v,i)=>$('day'+i).onclick=()=>{d=i;t=-1;sync('day'+i)});
  times.forEach((v,i)=>$('slot'+i).onclick=()=>{t=i;sync('slot'+i)});
- $('submit').disabled=t<0;$('submit').textContent=old?'确认改期':'预约办理';
+ if(weekMode)matrix();
+ pairSuggestion();
+ $('submit').disabled=t<0;
  message();
  if(focus&&$(focus))$(focus).focus({preventScroll:true})
 }
 function cards(focus){
  const n=state.bookings.length;
- $('count').textContent='('+n+')';$('total').textContent=n+' 项待办';
+ $('count').textContent=n;$('total').textContent=n+' 项待办';
  $('list').innerHTML=state.bookings.map(b=>{
-  const svc=services[b.s];
-  return '<article class="ticket"><div class="line"><h3>'+svc.name+'</h3><code>'+b.id+'</code></div><p class="when">'+when(b.d,b.t)+'</p><p class="sm">'+svc.zone+'</p><div class="prep"><div class="line"><b>办理清单</b><small>已准备 '+b.tasks.filter(Boolean).length+' / 3</small></div>'+
+  const svc=services[b.s],done=b.tasks.filter(Boolean).length;
+  return '<article class="ticket" id="ticket-'+b.id+'">'+
+  '<div class="stub"><svg class="passart" viewBox="0 0 110 85" aria-hidden="true"><g transform="rotate(-14 63 48)" stroke="currentColor" fill="none"><circle cx="64" cy="51" r="31"/><circle cx="64" cy="51" r="27" stroke-dasharray="1 3" stroke-width="2.5"/><path d="M40 57q12-6 24 0t24 0M42 62q11-6 22 0t22 0M43 67q11-6 21 0t21 0M48 52h31M57 52l3-12h8l3 12M59 40h10v-5H59zm-2-5 7-6 7 6zm-2 5h18M6 41q9-5 18 0t14 1M0 46q12-5 22 0t15 1M3 51q9-5 18 0t15 1" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g></svg><div class="line"><h3>'+svc.name+'</h3><code>'+b.id+'</code></div>'+
+  '<p class="when">'+svg('calendar')+compactWhen(b.d,b.t)+'</p><p>'+svg('pin')+svc.zone+'</p></div>'+
+  '<div class="prep"><div class="line"><b>办理清单</b><small class="prepared">'+(done===3?svg('tick'):'')+'已准备 '+done+' / 3</small></div>'+
+  '<div class="track" aria-hidden="true"><i style="width:'+(100*done/3)+'%"></i></div>'+
   svc.tasks.map((task,i)=>'<label><input id="task-'+b.id+'-'+i+'" type="checkbox" '+(b.tasks[i]?'checked':'')+'><span>'+task+'</span></label>').join('')+
-  '</div><div class="actions"><button class="edit" id="edit-'+b.id+'" aria-label="改期 '+b.id+'">改期</button><button class="cancel" id="cancel-'+b.id+'" aria-label="取消预约 '+b.id+'">取消预约</button></div></article>'
- }).join('')||'<p class="empty">暂无预约。选择事项和时段即可开始。</p>';
+  '</div><div class="actions"><button class="edit" id="edit-'+b.id+'" aria-label="改期 '+b.id+'">'+svg('editIcon')+'改期</button><button class="cancel" id="cancel-'+b.id+'" aria-label="取消预约 '+b.id+'">取消预约</button></div></article>'
+ }).join('')||'<div class="empty">'+svg('calendar')+'<h3>暂无预约</h3>选好时段后，预约单和材料会显示在这里。<a href="#form">去选时段 →</a></div>';
  for(const b of state.bookings){
   b.tasks.forEach((value,i)=>{
    const id='task-'+b.id+'-'+i;
@@ -217,11 +624,11 @@ function cards(focus){
    }
   });
   $('edit-'+b.id).onclick=()=>{
-   editing=b.id;s=b.s;d=b.d;t=-1;sync('day'+d);
+   editing=b.id;s=b.s;d=b.d;t=-1;sync(weekMode?'weekly':'day'+d);
    message('请选择新的日期或时段，确认前原预约仍有效。');$('form').scrollIntoView({block:'nearest'})
   };
   $('cancel-'+b.id).onclick=()=>{
-   ask('取消预约？',b.id+' · '+services[b.s].name+'\n'+when(b.d,b.t)+'\n确认后将释放 1 个名额，并删除本单清单。','确认取消',()=>{
+   ask('取消预约？','<div class="recap"><b>'+services[b.s].name+' · '+b.id+'</b>'+compactWhen(b.d,b.t)+'</div><p>确认后将释放 1 个名额，并删除本单清单。</p>','确认取消',()=>{
     const next=copy(state);next.bookings=next.bookings.filter(x=>x.id!==b.id);
     save(next);if(editing===b.id)editing=null;t=-1;sync();cards();message('已取消 '+b.id+'，原时段已回补 1 个名额。','ok');$('mine').focus()
    },true)
@@ -231,17 +638,29 @@ function cards(focus){
 }
 function ask(title,info,action,commit,danger=false){
  const dlg=$('dialog');
- $('dialogTitle').textContent=title;$('dialogInfo').textContent=info;$('confirm').textContent=action;
+ $('dialogIcon').innerHTML=svg(danger?'alert':action?'calendar':'book');
+ $('dialogTitle').textContent=title;$('dialogInfo').innerHTML=info;$('confirm').textContent=action||'知道了';
  $('confirm').classList.toggle('danger',danger);
- $('dismiss').onclick=()=>dlg.close();
- $('confirm').onclick=()=>{if(!dlg.open)return;dlg.close();commit()};
- dlg.showModal()
+ $('dismiss').hidden=!action;
+ $('dismiss').onclick=$('cross').onclick=()=>dlg.close();
+ $('confirm').onclick=()=>{if(!dlg.open)return;dlg.close();if(commit)commit()};
+ dlg.showModal();
+ if(!action)$('confirm').focus()
 }
+function handbook(service){
+ const line=(v,i)=>'<section class="docs"><h3>'+mark(i)+v.name+'</h3><p>'+v.zone+'</p><ul>'+v.tasks.map(item=>'<li>'+item+'</li>').join('')+'</ul></section>';
+ ask(service?'所需材料':'办事指南',(service?line(services[s],s):services.map(line).join(''))+'<p>每档 60 分钟。周三维护，周日休息。所有资料均为模拟材料，无需提交个人信息。</p>')
+}
+$('guide').onclick=()=>handbook(false);
+$('materials').onclick=()=>handbook(true);
 $('submit').onclick=()=>{
  if(t<0)return;
- const old=state.bookings.find(b=>b.id===editing);
- const info=services[s].name+' · '+services[s].zone+'\n'+(old?'原预约　'+when(old.d,old.t)+'\n改至　　 ':'')+when(d,t)+'\n仅用于离线体验，不产生真实预约。';
- ask(old?'确认改期 '+old.id+'？':'核对预约信息',info,old?'确认改期':'确认预约',()=>{
+ const old=current(),reason=detail(d,t).reason;
+ const row=(title,day,slot,change)=>'<div class="recap '+(title==="改至"?"destination":title==="原预约"?"origin":"booking")+'"><b>'+title+'</b><span>'+compactWhen(day,slot)+'</span>'+(change?'<small>余号 '+left(s,day,slot)+' → '+(left(s,day,slot)+change)+(change===-1&&left(s,day,slot)===1?'<em class="fullAfter">'+(old?'改期':'预约')+'后已满</em>':'')+'</small>':'')+'</div>';
+ const info='<h3>'+services[s].name+' · '+services[s].zone+'</h3>'+
+  (old?row('原预约',old.d,old.t,reason?0:1):'')+row(old?'改至':'预约时间',d,t,reason?0:-1)+
+  (reason?'<p class="clash">'+reason+'确认时将再次核对，冲突不会占号。</p>':old?'<p>原编号和材料清单保留，确认后释放原时段。</p>':'<p>仅用于离线体验，不产生真实预约。</p>');
+ ask(reason?'这个时段有冲突':old?'确认改期 '+old.id+'？':'核对预约信息',info,reason?'再次核对':old?'确认改期':'确认预约',()=>{
   const next=copy(state);
   const error=collision(next.bookings.filter(b=>b.id!==editing),s,d,t);
   if(error){message(error+(editing?' 原预约已保留。':''),'error');return}
@@ -249,18 +668,21 @@ $('submit').onclick=()=>{
   if(old){const booking=next.bookings.find(b=>b.id===editing);booking.d=d;booking.t=t}
   else{id='QY-'+String(next.next++).padStart(3,'0');next.bookings.unshift({id,s,d,t,tasks:[false,false,false]})}
   save(next);editing=null;t=-1;sync();cards();
-  message((old?'改期成功':'预约成功')+' · '+id+'，请查看我的预约。','ok');
+  message((old?'改期成功':'预约成功')+' · '+id+'，'+compactWhen(d,state.bookings.find(b=>b.id===id).t),'ok');
+  $('seeTicket').href='#ticket-'+id;
   $('message').tabIndex=-1;$('message').focus({preventScroll:true})
  })
 };
-$('abort').onclick=()=>{editing=null;t=-1;sync('svc'+s);message('已退出改期，原预约未改变。')};
-$('restore').onclick=()=>ask('恢复演示？','将清除本演示的操作记录，恢复初始预约 QY-001 与模拟余号。','确认恢复',()=>{
- save(copy(initial));s=0;d=0;t=-1;editing=null;sync();cards();message('已恢复初始演示。','ok')
+$('abort').onclick=()=>{const original=current();if(original)d=original.d;editing=null;t=-1;sync('svc'+s);message('已退出改期，原预约未改变。')};
+$('restore').onclick=()=>ask('恢复演示？','<p>将清除本演示的操作记录，恢复初始预约 QY-001 与模拟余号。</p>','确认恢复',()=>{
+ save(copy(initial));s=0;d=0;t=-1;weekMode=false;editing=null;sync();cards();message('已恢复初始演示。','ok')
 },true);
 window.addEventListener('storage',e=>{
  if(!persisted||e.key!==key)return;
  $('dialog').close();state=load();editing=null;t=-1;sync();cards();message('其他窗口更新了演示记录，请重新选择时段。')
 });
 sync();cards();
+
 </script>
-</body></html>
+</body>
+</html>

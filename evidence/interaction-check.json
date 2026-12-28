@@ -1,0 +1,140 @@
+[
+  {
+    "width": 1440,
+    "height": 960,
+    "checks": [
+      "day layout",
+      "guide 3 x 3",
+      "3 service items before submitting",
+      "weekly view fits",
+      "20 cells and 2 closed days",
+      "full and conflicting slots different",
+      "offer valid fallback",
+      "recommendation only preselects",
+      "day and week share selection",
+      "first free with clash and sold out skipped",
+      "adjacent appointment suggested",
+      "adjacent selection only",
+      "edit excludes own slot",
+      "preview both changes",
+      "preview never deducts",
+      "preserve checklist and capacity after change",
+      "two cards fit"
+    ]
+  },
+  {
+    "width": 940,
+    "height": 820,
+    "checks": [
+      "day layout",
+      "guide 3 x 3",
+      "3 service items before submitting",
+      "weekly view fits",
+      "20 cells and 2 closed days",
+      "full and conflicting slots different",
+      "offer valid fallback",
+      "recommendation only preselects",
+      "day and week share selection",
+      "first free with clash and sold out skipped",
+      "adjacent appointment suggested",
+      "adjacent selection only",
+      "edit excludes own slot",
+      "preview both changes",
+      "preview never deducts",
+      "preserve checklist and capacity after change",
+      "two cards fit"
+    ]
+  },
+  {
+    "width": 768,
+    "height": 900,
+    "checks": [
+      "day layout",
+      "guide 3 x 3",
+      "3 service items before submitting",
+      "weekly view fits",
+      "20 cells and 2 closed days",
+      "full and conflicting slots different",
+      "offer valid fallback",
+      "recommendation only preselects",
+      "day and week share selection",
+      "first free with clash and sold out skipped",
+      "adjacent appointment suggested",
+      "adjacent selection only",
+      "edit excludes own slot",
+      "preview both changes",
+      "preview never deducts",
+      "preserve checklist and capacity after change",
+      "two cards fit"
+    ]
+  },
+  {
+    "width": 560,
+    "height": 850,
+    "checks": [
+      "day layout",
+      "guide 3 x 3",
+      "3 service items before submitting",
+      "weekly view fits",
+      "20 cells and 2 closed days",
+      "full and conflicting slots different",
+      "offer valid fallback",
+      "recommendation only preselects",
+      "day and week share selection",
+      "first free with clash and sold out skipped",
+      "adjacent appointment suggested",
+      "adjacent selection only",
+      "edit excludes own slot",
+      "preview both changes",
+      "preview never deducts",
+      "preserve checklist and capacity after change",
+      "two cards fit"
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "checks": [
+      "day layout",
+      "guide 3 x 3",
+      "3 service items before submitting",
+      "weekly view fits",
+      "20 cells and 2 closed days",
+      "full and conflicting slots different",
+      "offer valid fallback",
+      "recommendation only preselects",
+      "day and week share selection",
+      "first free with clash and sold out skipped",
+      "adjacent appointment suggested",
+      "adjacent selection only",
+      "edit excludes own slot",
+      "preview both changes",
+      "preview never deducts",
+      "preserve checklist and capacity after change",
+      "two cards fit"
+    ]
+  },
+  {
+    "width": 320,
+    "height": 720,
+    "checks": [
+      "day layout",
+      "guide 3 x 3",
+      "3 service items before submitting",
+      "weekly view fits",
+      "20 cells and 2 closed days",
+      "full and conflicting slots different",
+      "offer valid fallback",
+      "recommendation only preselects",
+      "day and week share selection",
+      "first free with clash and sold out skipped",
+      "adjacent appointment suggested",
+      "adjacent selection only",
+      "edit excludes own slot",
+      "preview both changes",
+      "preview never deducts",
+      "preserve checklist and capacity after change",
+      "two cards fit"
+    ]
+  }
+]

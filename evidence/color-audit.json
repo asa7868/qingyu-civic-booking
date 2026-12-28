@@ -1,0 +1,247 @@
+{
+  "unit": "rendered HTML text nodes",
+  "threshold": 4.5,
+  "exclusions": "Disabled controls and hidden text excluded. Check images, gradients, SVG and text effects visually.",
+  "daily": {
+    "width": 1440,
+    "height": 960,
+    "count": 59,
+    "min": 5.55235832137442,
+    "lowest": {
+      "text": "青屿市为虚构城市，本演示不办理真实业务。",
+      "id": "",
+      "element": "span",
+      "size": 13,
+      "weight": 400,
+      "fg": "#5b6576",
+      "bg": "#faf8f5",
+      "ratio": 5.55235832137442
+    },
+    "threshold": 4.5,
+    "below": 0,
+    "examples": [],
+    "body": {
+      "count": 53,
+      "min": 5.55235832137442,
+      "lowest": {
+        "text": "青屿市为虚构城市，本演示不办理真实业务。",
+        "id": "",
+        "element": "span",
+        "size": 13,
+        "weight": 400,
+        "fg": "#5b6576",
+        "bg": "#faf8f5",
+        "ratio": 5.55235832137442
+      },
+      "threshold": 4.5,
+      "below": 0,
+      "examples": []
+    },
+    "large": {
+      "count": 6,
+      "min": 6.701618401398807,
+      "lowest": {
+        "text": "01",
+        "id": "day0",
+        "element": "b",
+        "size": 24,
+        "weight": 640,
+        "fg": "#ffffff",
+        "bg": "#1d4ed8",
+        "ratio": 6.701618401398807
+      },
+      "threshold": 3,
+      "below": 0,
+      "examples": []
+    },
+    "disabled": 9,
+    "manualCount": 8,
+    "manual": [
+      {
+        "text": "办事预约",
+        "id": "",
+        "element": "h1",
+        "size": 37,
+        "weight": 750,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "先选时间，再备材料，按约到窗口办理。",
+        "id": "",
+        "element": "p",
+        "size": 15,
+        "weight": 400,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "2027 年 3 月 1 日 — 7 日",
+        "id": "",
+        "element": "div",
+        "size": 14,
+        "weight": 600,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "模拟开放周",
+        "id": "",
+        "element": "span",
+        "size": 12,
+        "weight": 400,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "公交卡补办",
+        "id": "ticket-QY-001",
+        "element": "h3",
+        "size": 19,
+        "weight": 700,
+        "reason": "image / gradient"
+      },
+      {
+        "text": "QY-001",
+        "id": "ticket-QY-001",
+        "element": "code",
+        "size": 14,
+        "weight": 600,
+        "reason": "image / gradient"
+      },
+      {
+        "text": "3月1日 周一 09:00–10:00",
+        "id": "ticket-QY-001",
+        "element": "p",
+        "size": 15,
+        "weight": 600,
+        "reason": "image / gradient"
+      },
+      {
+        "text": "一层 B03 窗口",
+        "id": "ticket-QY-001",
+        "element": "p",
+        "size": 14,
+        "weight": 400,
+        "reason": "image / gradient"
+      }
+    ]
+  },
+  "weekly": {
+    "width": 1440,
+    "height": 960,
+    "count": 74,
+    "min": 4.916911305534674,
+    "lowest": {
+      "text": "维护停办",
+      "id": "matrix",
+      "element": "span",
+      "size": 13,
+      "weight": 400,
+      "fg": "#636977",
+      "bg": "#f2f2f3",
+      "ratio": 4.916911305534674
+    },
+    "threshold": 4.5,
+    "below": 0,
+    "examples": [],
+    "body": {
+      "count": 73,
+      "min": 4.916911305534674,
+      "lowest": {
+        "text": "维护停办",
+        "id": "matrix",
+        "element": "span",
+        "size": 13,
+        "weight": 400,
+        "fg": "#636977",
+        "bg": "#f2f2f3",
+        "ratio": 4.916911305534674
+      },
+      "threshold": 4.5,
+      "below": 0,
+      "examples": []
+    },
+    "large": {
+      "count": 1,
+      "min": 14.159595195224892,
+      "lowest": {
+        "text": "青屿市民服务中心",
+        "id": "",
+        "element": "b",
+        "size": 20,
+        "weight": 700,
+        "fg": "#192b49",
+        "bg": "#ffffff",
+        "ratio": 14.159595195224892
+      },
+      "threshold": 3,
+      "below": 0,
+      "examples": []
+    },
+    "disabled": 6,
+    "manualCount": 8,
+    "manual": [
+      {
+        "text": "办事预约",
+        "id": "",
+        "element": "h1",
+        "size": 37,
+        "weight": 750,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "先选时间，再备材料，按约到窗口办理。",
+        "id": "",
+        "element": "p",
+        "size": 15,
+        "weight": 400,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "2027 年 3 月 1 日 — 7 日",
+        "id": "",
+        "element": "div",
+        "size": 14,
+        "weight": 600,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "模拟开放周",
+        "id": "",
+        "element": "span",
+        "size": 12,
+        "weight": 400,
+        "reason": "SVG / illustration"
+      },
+      {
+        "text": "公交卡补办",
+        "id": "ticket-QY-001",
+        "element": "h3",
+        "size": 19,
+        "weight": 700,
+        "reason": "image / gradient"
+      },
+      {
+        "text": "QY-001",
+        "id": "ticket-QY-001",
+        "element": "code",
+        "size": 14,
+        "weight": 600,
+        "reason": "image / gradient"
+      },
+      {
+        "text": "3月1日 周一 09:00–10:00",
+        "id": "ticket-QY-001",
+        "element": "p",
+        "size": 15,
+        "weight": 600,
+        "reason": "image / gradient"
+      },
+      {
+        "text": "一层 B03 窗口",
+        "id": "ticket-QY-001",
+        "element": "p",
+        "size": 14,
+        "weight": 400,
+        "reason": "image / gradient"
+      }
+    ]
+  }
+}
